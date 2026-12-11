@@ -1,77 +1,96 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>요가·필라테스 강사 | 수업·특강 문의</title>
-<meta name="description" content="요가·필라테스·자이로토닉 수업과 방과후·유치원·중학교·대학 특강 문의">
+<title>요가 · 필라테스 · 자이로토닉 | 수업·특강 문의</title>
+<meta name="description" content="요가, 필라테스, 자이로토닉 수업과 방과후·유치원·중학교·대학 특강 문의">
 <style>
+:root{--k:#111;--g:#777;--l:#e6e6e6}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111;line-height:1.7;word-break:keep-all;background:#fff}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--k);line-height:1.8;word-break:keep-all;background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;z-index:9}
-.logo{font-weight:800;letter-spacing:.5px}
-nav a{margin-left:22px;font-size:15px}nav a:hover{text-decoration:underline}
-.hero{background:#111;color:#fff;padding:90px 6%;text-align:center}
-.hero small{letter-spacing:3px;color:#bbb}
-.hero h1{font-size:40px;margin:14px 0}
-.hero p{color:#ccc;max-width:560px;margin:0 auto}
-.btn{display:inline-block;margin-top:28px;background:#fff;color:#111;padding:13px 32px;font-weight:700}
-.btn:hover{background:#ddd}
-section{max-width:960px;margin:auto;padding:70px 6%}
-h2{font-size:26px;margin-bottom:8px}
-h2+p.sub{color:#777;margin-bottom:32px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
-.nums div{border:1px solid #111;padding:26px 10px}
-.nums b{display:block;font-size:34px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.box{border:1px solid #ddd;padding:24px}
-.box h3{margin-bottom:6px}.box p{color:#555;font-size:15px}
-.tl{list-style:none;border-top:2px solid #111}
-.tl li{display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid #e5e5e5}
-.tl b{min-width:150px}
-.tl span{color:#555}
-.gray{background:#f6f6f6;max-width:none}.gray>div{max-width:960px;margin:auto}
-form{display:grid;gap:12px;max-width:560px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #bbb;font:inherit;border-radius:0}
-textarea{min-height:130px}
-button{background:#111;color:#fff;border:0;padding:14px;font:inherit;font-weight:700;cursor:pointer}
-.info{margin-top:22px;color:#555;font-size:15px}
-footer{background:#111;color:#999;text-align:center;padding:28px 6%;font-size:13px}
-@media(max-width:640px){nav a{margin-left:12px;font-size:13px}.hero{padding:60px 6%}.hero h1{font-size:28px}.nums b{font-size:26px}.tl li{flex-direction:column;gap:2px}section{padding:48px 6%}}
+.serif{font-family:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif}
+header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:22px 5%;z-index:9;color:#fff;transition:.3s}
+header.on{background:#fffffff0;color:var(--k);padding:14px 5%;border-bottom:1px solid var(--l)}
+.logo{font-size:13px;letter-spacing:4px;font-weight:600}
+nav a{margin-left:30px;font-size:13px;letter-spacing:1px;opacity:.85}nav a:hover{opacity:1}
+.hero{min-height:100vh;background:radial-gradient(circle at 70% 30%,#2a2a2a,#0b0b0b 70%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 8%}
+.hero small{letter-spacing:6px;font-size:12px;color:#aaa}
+.hero h1{font-weight:400;font-size:clamp(34px,6vw,68px);line-height:1.25;margin:22px 0 26px}
+.hero p{color:#bbb;max-width:460px;font-size:15px}
+.cta{display:inline-block;margin-top:40px;border:1px solid #fff;padding:14px 38px;font-size:13px;letter-spacing:3px;width:max-content;transition:.25s}
+.cta:hover{background:#fff;color:var(--k)}
+.line{width:1px;height:70px;background:#fff6;margin-top:60px}
+section{max-width:1040px;margin:auto;padding:110px 6%}
+.no{font-size:12px;letter-spacing:4px;color:var(--g)}
+h2{font-weight:400;font-size:clamp(26px,4vw,38px);margin:10px 0 14px}
+.sub{color:var(--g);max-width:520px;margin-bottom:54px}
+.items{border-top:1px solid var(--k)}
+.item{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:20px;padding:34px 0;border-bottom:1px solid var(--l);align-items:baseline;transition:.25s}
+.item:hover{padding-left:12px;background:#fafafa}
+.item i{font-style:normal;font-size:13px;color:var(--g);letter-spacing:2px}
+.item h3{font-weight:500;font-size:21px}
+.item p{color:#555;font-size:15px}
+.dark{background:var(--k);color:#fff;max-width:none}
+.dark>div{max-width:1040px;margin:auto}
+.dark .sub,.dark .no{color:#999}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#333;border:1px solid #333}
+.cols div{background:var(--k);padding:36px 26px}
+.cols h3{font-weight:500;font-size:19px;margin-bottom:8px}
+.cols p{color:#aaa;font-size:14px}
+form{display:grid;gap:18px;max-width:560px}
+input,select,textarea{width:100%;padding:14px 0;border:0;border-bottom:1px solid #aaa;font:inherit;background:none;border-radius:0;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--k)}
+textarea{min-height:110px;resize:vertical}
+button{background:var(--k);color:#fff;border:0;padding:16px;font:inherit;letter-spacing:3px;font-size:13px;cursor:pointer;margin-top:10px}
+button:hover{background:#333}
+.dark input,.dark select,.dark textarea{color:#fff;border-color:#666}.dark input:focus,.dark select:focus,.dark textarea:focus{border-color:#fff}.dark option{color:#111}.dark input::placeholder,.dark textarea::placeholder{color:#888}.dark button{background:#fff;color:var(--k)}.dark button:hover{background:#ddd}
+.cols div:last-child{grid-column:span 2}
+.info{margin-top:26px;color:var(--g);font-size:14px}
+footer{border-top:1px solid var(--l);text-align:center;padding:34px 5%;font-size:12px;color:var(--g);letter-spacing:2px}
+.rv{opacity:0;transform:translateY(24px);transition:1s}.rv.in{opacity:1;transform:none}
+@media(max-width:700px){.logo{letter-spacing:2px;font-size:11px}.cols div:last-child{grid-column:auto}nav a{margin-left:16px;font-size:12px}.item{grid-template-columns:1fr;gap:4px;padding:26px 0}.cols{grid-template-columns:1fr}section{padding:76px 6%}.hero{padding:0 7%}}
 </style></head><body>
-<header><a class="logo" href="#top">YOGA · PILATES</a>
-<nav><a href="#class">수업</a><a href="#history">출강 이력</a><a href="#contact">문의</a></nav></header>
+<header id="h"><a class="logo" href="#top">MOVEMENT STUDIO</a>
+<nav><a href="#class">CLASS</a><a href="#visit">SPECIAL</a><a href="#guide">GUIDE</a><a href="#contact">CONTACT</a></nav></header>
 
 <div class="hero" id="top"><small>YOGA · PILATES · GYROTONIC</small>
-<h1>몸을 이해하고, 바르게 움직이도록</h1>
-<p>요가·필라테스·자이로토닉 수업과 치료재활 전공을 바탕으로 학교, 기관, 대학 현장에서 수업과 특강을 진행합니다.</p>
-<a class="btn" href="#contact">수업·특강 문의하기</a></div>
+<h1 class="serif">호흡하고,<br>균형 있게 움직이는 시간</h1>
+<p>요가, 필라테스, 자이로토닉 수업과 학교·기관 특강을 진행합니다.</p>
+<a class="cta" href="#contact">문의하기</a><div class="line"></div></div>
 
-<section id="class"><h2>수업 · 특강 분야</h2><p class="sub">대상과 목적에 맞춰 구성합니다.</p>
-<div class="cols">
-<div class="box"><h3>요가·필라테스·자이로토닉</h3><p>호흡과 움직임으로 몸의 균형과 유연성을 기르는 클래스</p></div>
-<div class="box"><h3>초등 방과후 수업</h3><p>아이들의 자세와 유연성, 집중력을 기르는 쉬운 동작 중심 수업</p></div>
-<div class="box"><h3>유치원 견학·체험</h3><p>놀이처럼 즐기는 신체 활동 체험 프로그램</p></div>
-<div class="box"><h3>중학교 특강</h3><p>바른 자세, 스트레스 관리, 성장기 몸 관리</p></div>
-<div class="box"><h3>대학 특강</h3><p>치료재활 관점의 운동 이해와 요가·필라테스 실습</p></div>
+<section id="class" class="rv"><div class="no">01 — CLASS</div><h2 class="serif">수업 종목</h2><p class="sub">몸의 상태와 목적에 맞는 움직임을 안내합니다.</p>
+<div class="items">
+<div class="item"><i>YOGA</i><h3>요가</h3><p>호흡과 자세로 몸의 긴장을 풀고 유연성과 안정감을 기릅니다.</p></div>
+<div class="item"><i>PILATES</i><h3>필라테스</h3><p>코어와 정렬에 집중해 바른 자세와 근력을 만듭니다.</p></div>
+<div class="item"><i>GYROTONIC</i><h3>자이로토닉</h3><p>원형·나선형의 부드러운 움직임과 호흡으로 척추의 가동성과 몸의 연결감을 높입니다.</p></div>
 </div></section>
 
-<div class="gray"><section id="history"><h2>특강 · 출강 이력</h2><p class="sub">주요 활동 분야입니다.</p>
-<ul class="tl">
-<li><b>대학</b><span>대학 특강 수업</span></li>
-<li><b>중학교</b><span>중학교 특강 수업</span></li>
-<li><b>유치원</b><span>유치원 견학 프로그램</span></li>
-<li><b>초등학교</b><span>초등 방과후 수업</span></li>
-</ul></section></div>
+<div class="dark"><section id="visit" class="rv"><div class="no">02 — SPECIAL LECTURE</div><h2 class="serif">특강 · 출강</h2><p class="sub">대상에 맞춰 수업을 구성해 찾아갑니다.</p>
+<div class="cols">
+<div><h3>초등 방과후</h3><p>쉬운 동작으로 자세와 집중력을 기르는 수업</p></div>
+<div><h3>유치원 견학·체험</h3><p>놀이처럼 즐기는 신체 활동 프로그램</p></div>
+<div><h3>중학교 특강</h3><p>바른 자세와 스트레스 관리</p></div>
+<div><h3>대학 특강</h3><p>운동 원리 이해와 실습</p></div>
+<div><h3>기관·단체</h3><p>일정과 인원에 맞춘 맞춤 구성</p></div>
+</div></section></div>
 
-<section id="contact"><h2>수업 · 특강 문의</h2><p class="sub">내용을 남겨 주시면 확인 후 연락드립니다.</p>
+<section id="guide" class="rv"><div class="no">03 — GUIDE</div><h2 class="serif">수강 안내</h2><p class="sub">수업 형태와 일정, 비용은 문의 주시면 안내드립니다.</p>
+<div class="items">
+<div class="item"><i>01</i><h3>개인 수업</h3><p>1:1로 몸 상태에 맞춰 진행합니다.</p></div>
+<div class="item"><i>02</i><h3>듀엣 수업</h3><p>2인이 함께 진행합니다.</p></div>
+<div class="item"><i>03</i><h3>그룹 수업</h3><p>소수 인원으로 함께 움직입니다.</p></div>
+</div></section>
+
+<div class="dark"><section id="contact" class="rv"><div class="no">04 — CONTACT</div><h2 class="serif">수업 · 특강 문의</h2><p class="sub">내용을 남겨 주시면 확인 후 연락드립니다.</p>
 <form id="f">
 <input id="n" placeholder="이름 / 기관명" required>
 <input id="t" placeholder="연락처 (전화 또는 이메일)" required>
-<select id="k"><option>요가·필라테스·자이로토닉 수업</option><option>초등 방과후 수업</option><option>유치원 견학·체험</option><option>중학교 특강</option><option>대학 특강</option><option>기타</option></select>
+<select id="k"><option>요가 수업</option><option>필라테스 수업</option><option>자이로토닉 수업</option><option>초등 방과후</option><option>유치원 견학·체험</option><option>중학교 특강</option><option>대학 특강</option><option>기타</option></select>
 <textarea id="m" placeholder="희망 일정, 인원, 문의 내용" required></textarea>
 <button>문의 보내기</button></form>
-<p class="info">문의하기를 누르면 이메일 앱이 열립니다. · 이메일: <span id="em">your@email.com</span></p></section>
+<p class="info">문의하기를 누르면 이메일 앱이 열립니다. · <span id="em">your@email.com</span></p></section></div>
 
-<footer>© 요가·필라테스 강사 · All rights reserved</footer>
+<footer>© MOVEMENT STUDIO</footer>
 <script>
 // ▼ 본인 이메일로 바꾸세요
 const EMAIL="your@email.com";
@@ -80,4 +99,7 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
  const g=id=>document.getElementById(id).value;
  const body=`이름/기관: ${g("n")}\n연락처: ${g("t")}\n분야: ${g("k")}\n\n${g("m")}`;
  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("[문의] "+g("k"))}&body=${encodeURIComponent(body)}`};
+const h=document.getElementById("h"),sc=()=>h.classList.toggle("on",scrollY>40);addEventListener("scroll",sc);sc();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
 </script></body></html>
