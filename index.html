@@ -19,6 +19,8 @@ nav a{margin-left:30px;font-size:13px;letter-spacing:1px;opacity:.85}nav a:hover
 .concept{max-width:440px;color:#bbb;font-size:14px;border-left:1px solid #fff6;padding-left:16px;margin-top:6px}
 .cta{display:inline-block;margin-top:40px;border:1px solid #fff;padding:14px 38px;font-size:13px;letter-spacing:3px;width:max-content;transition:.25s}
 .cta:hover{background:#fff;color:var(--k)}
+.snd{position:absolute;right:5%;bottom:28px;background:none;border:1px solid #fff8;color:#fff;margin:0;padding:9px 18px;font-size:12px;letter-spacing:2px;border-radius:30px;cursor:pointer;z-index:2}
+.snd:hover{background:#fff;color:var(--k)}
 section{max-width:1040px;margin:auto;padding:56px 6%}
 .no{font-size:12px;letter-spacing:4px;color:var(--g)}
 h2{font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:4px 0 0}
@@ -47,9 +49,9 @@ form{display:grid;gap:10px;max-width:560px}
 input,select,textarea{width:100%;padding:14px 0;border:0;border-bottom:1px solid #aaa;font:inherit;background:none;border-radius:0;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--k)}
 textarea{min-height:80px;resize:vertical}
-button{background:var(--k);color:#fff;border:0;padding:16px;font:inherit;letter-spacing:3px;font-size:13px;cursor:pointer;margin-top:10px}
-button:hover{background:#333}
-.dark input,.dark select,.dark textarea{color:#fff;border-color:#666}.dark input:focus,.dark select:focus,.dark textarea:focus{border-color:#fff}.dark option{color:#111}.dark input::placeholder,.dark textarea::placeholder{color:#888}.dark button{background:#fff;color:var(--k)}.dark button:hover{background:#ddd}
+form button{background:var(--k);color:#fff;border:0;padding:16px;font:inherit;letter-spacing:3px;font-size:13px;cursor:pointer;margin-top:10px}
+form button:hover{background:#333}
+.dark input,.dark select,.dark textarea{color:#fff;border-color:#666}.dark input:focus,.dark select:focus,.dark textarea:focus{border-color:#fff}.dark option{color:#111}.dark input::placeholder,.dark textarea::placeholder{color:#888}.dark form button{background:#fff;color:var(--k)}.dark form button:hover{background:#ddd}
 .info{margin-top:26px;color:var(--g);font-size:14px}
 footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size:12px;color:var(--g);letter-spacing:2px}
 .rv{opacity:0;transform:translateY(24px);transition:1s}.rv.in{opacity:1;transform:none}
@@ -73,7 +75,8 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 <small>YOGA · PILATES · GYROTONIC · 아동발달</small>
 <h1 class="serif">호흡하고,<br>균형 있게 움직이는 시간</h1>
 <div class="concept">움직임은 균형을 찾아가는 길입니다.</div>
-<a class="cta" href="#contact">문의하기</a></div>
+<a class="cta" href="#contact">문의하기</a>
+<button class="snd" id="snd" type="button" aria-label="띵샤 소리 듣기">♪ 띵샤 소리</button></div>
 
 <section id="class" class="rv"><div class="no">01 — CLASS</div><h2 class="serif">수업 종목</h2><div style="height:20px"></div>
 <div class="items">
@@ -131,4 +134,16 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
 const h=document.getElementById("h"),sc=()=>h.classList.toggle("on",scrollY>40);addEventListener("scroll",sc);sc();
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
 document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+// 띵샤 느낌의 묵직한 종소리 (파일 없이 코드로 생성)
+let ac;
+function ting(){
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ if(ac.state==="suspended")ac.resume();
+ const t=ac.currentTime,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+ [[1,1,7],[2.76,.45,4.5],[5.4,.22,3],[8.93,.1,2]].forEach(([r,v,d])=>[0,1.6].forEach(dt=>{
+  const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=196*r+dt;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)}));
+}
+document.getElementById("snd").onclick=ting;
 </script></body></html>
