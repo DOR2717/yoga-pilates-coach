@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STORE | 요가 · 필라테스 · 자이로토닉</title>
+<meta name="description" content="요가·필라테스 수업에서 쓰는 매트, 소도구, 의류">
+<link rel="stylesheet" href="../blog/blog.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="요가 필라테스">
+<style>
+.notice{display:flex;align-items:center;gap:10px;background:#fff;border:1px dashed #0000002e;border-radius:6px;padding:12px 18px;font-size:13px;color:#555;margin-bottom:36px}
+.notice::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k);flex:none;animation:bl 2.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:inherit;font-size:13px;letter-spacing:1px;background:#fff;border:1px solid #0000001f;border-radius:30px;padding:6px 16px;cursor:pointer;color:var(--k)}
+.chip[aria-pressed="true"]{background:var(--k);color:#fff;border-color:var(--k)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;list-style:none;padding:0}
+.item{background:#fff;border:1px solid transparent;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s}
+.item:hover{border-color:var(--k)}
+.item[hidden]{display:none}
+.pic{aspect-ratio:4/3;background:var(--c);display:flex;align-items:center;justify-content:center;position:relative}
+.pic svg{width:56%;height:56%}
+.pic em{position:absolute;left:12px;top:12px;font-style:normal;font-size:10px;letter-spacing:2px;background:#ffffffcc;border-radius:20px;padding:2px 10px;color:#555}
+.txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.txt i{font-style:normal;font-size:11px;letter-spacing:3px;color:var(--g)}
+.txt h3{font-weight:400;font-size:18px;margin:6px 0 4px}
+.txt p{font-size:13px;color:#555;line-height:1.65;flex:1}
+.price{font-size:16px;margin:12px 0 14px;letter-spacing:.5px}
+.price small{font-size:11px;color:var(--g);margin-left:6px;letter-spacing:1px}
+.buy{display:block;text-align:center;border:1px solid var(--k);border-radius:40px;padding:10px;font-size:12px;letter-spacing:2px;transition:.3s}
+a.buy:hover{background:var(--k);color:#fff}
+span.buy{border-color:#0000001f;color:var(--g);cursor:default}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--l);border:1px solid var(--l);margin-top:56px}
+.howto div{background:var(--bg);padding:22px 22px}
+.howto b{display:block;font-weight:500;margin-bottom:4px}
+.howto p{font-size:13px;color:#555}
+@media(max-width:900px){.shop{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.shop{gap:12px}.txt{padding:14px 14px 16px}.txt h3{font-size:15.5px}.txt p{display:none}.price{font-size:14.5px;margin:8px 0 12px}.howto{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header><a class="logo" href="../">YOGA · PILATES</a>
+<nav><a href="../">HOME</a><a href="../blog/">BLOG</a><a href="../network/">NETWORK</a><a href="./" class="on">STORE</a></nav></header>
+<main>
+<p class="notice">오픈 준비 중입니다. 아래 제품과 가격은 예시이며 아직 구매할 수 없습니다.</p>
+<div class="no">STORE</div><h1 class="serif">수업에서 쓰는 도구</h1>
+<p class="lead">수업에서 직접 쓰고 권하는 매트, 소도구, 의류입니다. 구매는 네이버 스마트스토어에서 안전하게 진행됩니다.</p>
+
+<div class="chips" id="chips" role="group" aria-label="분류">
+<button class="chip" data-cat="all" aria-pressed="true">전체</button><button class="chip" data-cat="매트" aria-pressed="false">매트</button><button class="chip" data-cat="소도구" aria-pressed="false">소도구</button><button class="chip" data-cat="의류" aria-pressed="false">의류</button>
+</div>
+
+<!--
+  제품 목록: 제품마다 <li> 하나.
+  data-link 에 스마트스토어 상품 주소를 넣으면 버튼이 "스마트스토어에서 구매"로 바뀝니다.
+  비워 두면 "오픈 준비 중"으로 표시됩니다.
+-->
+<ul class="shop" id="shop">
+<li class="item" data-cat="매트" data-link="" style="--c:#fbf8f3"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><rect x="16" y="40" width="58" height="26" rx="3"/><path d="M74 40a13 13 0 1 1 0 26"/><circle cx="74" cy="53" r="6"/></svg></div>
+<div class="txt"><i>매트</i><h3>요가 매트 6mm</h3><p>미끄럼이 적고 무릎이 편한 두께. 수업 기본 매트.</p><div class="price">59,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="매트" data-link="" style="--c:#f5f8fa"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><rect x="14" y="36" width="72" height="34" rx="4"/><path d="M14 44h72M14 62h72" stroke-opacity=".4"/></svg></div>
+<div class="txt"><i>매트</i><h3>필라테스 매트 10mm</h3><p>척추를 굴리는 동작에도 편안한 도톰한 매트.</p><div class="price">69,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="소도구" data-link="" style="--c:#fbf8f3"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><path d="M22 44l18-10 26 8v24l-18 10-26-8z"/><path d="M22 44l26 8 18-10M48 52v24"/></svg></div>
+<div class="txt"><i>소도구</i><h3>요가 블록 2개 세트</h3><p>자세를 받쳐 주어 처음 하는 동작도 안정적으로.</p><div class="price">24,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="소도구" data-link="" style="--c:#f7f6fa"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><path d="M20 70c10-30 50-30 60-40"/><rect x="72" y="22" width="12" height="10" rx="2"/></svg></div>
+<div class="txt"><i>소도구</i><h3>요가 스트랩</h3><p>손이 닿지 않는 스트레칭을 길게 이어 주는 끈.</p><div class="price">12,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="소도구" data-link="" style="--c:#f5f8fa"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="22" stroke-opacity=".4"/><rect x="42" y="16" width="16" height="8" rx="3"/><rect x="42" y="76" width="16" height="8" rx="3"/></svg></div>
+<div class="txt"><i>소도구</i><h3>필라테스 링</h3><p>안쪽 허벅지와 팔의 힘을 길러 주는 탄성 링.</p><div class="price">29,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="소도구" data-link="" style="--c:#fbf6f4"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><circle cx="50" cy="52" r="24"/><path d="M28 46c14 6 30 6 44 0" stroke-opacity=".4"/></svg></div>
+<div class="txt"><i>소도구</i><h3>소프트 볼</h3><p>등 아래 받쳐 이완하거나 코어 운동에 쓰는 말랑한 공.</p><div class="price">15,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="의류" data-link="" style="--c:#f7f6fa"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><path d="M34 18h32l4 64H54l-4-40-4 40H30z"/><path d="M34 26h32" stroke-opacity=".4"/></svg></div>
+<div class="txt"><i>의류</i><h3>레깅스</h3><p>몸의 정렬이 잘 보이고 움직임을 방해하지 않는 핏.</p><div class="price">49,000원<small>예시</small></div></div></li>
+<li class="item" data-cat="의류" data-link="" style="--c:#fbf8f3"><div class="pic"><em>예시</em><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="1.6"><path d="M40 18h18v34l18 14c6 5 2 14-6 14H38c-6 0-8-6-6-10l8-12z"/><path d="M44 72h4M54 72h4M64 72h4" stroke-opacity=".5"/></svg></div>
+<div class="txt"><i>의류</i><h3>논슬립 요가 양말</h3><p>바닥 미끄럼을 줄여 기구·매트 위에서 안정적으로.</p><div class="price">13,000원<small>예시</small></div></div></li>
+</ul>
+
+<div class="howto">
+<div><b>1. 고르기</b><p>여기서 제품을 살펴보세요.</p></div>
+<div><b>2. 구매하기</b><p>버튼을 누르면 네이버 스마트스토어로 이동해 결제합니다.</p></div>
+<div><b>3. 받기 · 문의</b><p>배송과 교환·환불은 스마트스토어에서 안내됩니다.</p></div>
+</div>
+
+<div class="ask"><p>어떤 도구가 맞을지 고민되시면 편하게 물어보세요.</p><a class="cta" href="../#contact">문의하기</a></div>
+</main>
+<footer>© 2026</footer>
+<script>
+// 구매 버튼: data-link 가 있으면 스마트스토어로, 없으면 '오픈 준비 중'
+document.querySelectorAll("#shop .item").forEach(li=>{
+ const box=li.querySelector(".txt"),url=li.dataset.link.trim();let b;
+ if(url){b=document.createElement("a");b.href=url;b.target="_blank";b.rel="noopener";b.textContent="스마트스토어에서 구매";
+  li.querySelectorAll(".pic em,.price small").forEach(x=>x.remove())}
+ else{b=document.createElement("span");b.textContent="오픈 준비 중"}
+ b.className="buy";box.appendChild(b);
+});
+// 분류
+const chips=document.getElementById("chips");
+chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+ chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
+ document.querySelectorAll("#shop .item").forEach(li=>li.hidden=!(c.dataset.cat==="all"||li.dataset.cat===c.dataset.cat))});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js"));
+</script>
+</body></html>

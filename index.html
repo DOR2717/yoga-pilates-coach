@@ -90,11 +90,19 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 .post p{font-size:13.5px;color:#555;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post .go{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:2px;border-bottom:1px solid var(--k)}
 .all{display:inline-block;margin-top:28px;font-size:13px;letter-spacing:2px;border-bottom:1px solid var(--k);padding-bottom:2px}
+.go{background:#fbfaf7;border-bottom:1px solid var(--l)}
+.go>div{max-width:1040px;margin:auto;padding:28px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.go-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--l);border-radius:6px;padding:22px 24px;transition:border-color .4s}
+.go-card:hover,.go-card:focus-visible{border-color:var(--k)}
+.go-card i{font-style:normal;font-size:11px;letter-spacing:3px;color:var(--g)}
+.go-card b{font-weight:400;font-size:19px;margin:4px 0 2px}
+.go-card span{font-size:13px;color:#555}
+.go-card em{font-style:normal;font-size:12px;letter-spacing:2px;margin-top:12px}
 .rv{opacity:0;transform:translateY(24px);transition:1s}.rv.in{opacity:1;transform:none}
-@media(max-width:700px){.cols{grid-template-columns:1fr}.cols div:last-child{grid-column:auto}.band{height:80px}.item:has(.th:empty){grid-template-columns:1fr}nav a{margin-left:14px;font-size:12px}nav a:nth-child(3),nav a:nth-child(4){display:none}.posts{grid-template-columns:1fr;gap:12px}.hero small{letter-spacing:2px;font-size:11px}.item{grid-template-columns:48px 1fr;gap:2px 14px;padding:14px 0}.th{width:48px;height:48px;grid-row:span 3}.card .th{width:60px;height:60px;grid-row:auto}.cards{grid-template-columns:1fr;gap:14px}.card{padding:24px 22px}section{padding:40px 6%}.hero{padding:0 7%}}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.cols div:last-child{grid-column:auto}.band{height:80px}.item:has(.th:empty){grid-template-columns:1fr}nav a{margin-left:14px;font-size:12px}nav a:nth-child(2),nav a:nth-child(3),nav a:nth-child(4){display:none}.go>div{grid-template-columns:1fr;gap:10px;padding:22px 6%}.go-card{padding:16px 20px}.posts{grid-template-columns:1fr;gap:12px}.hero small{letter-spacing:2px;font-size:11px}.item{grid-template-columns:48px 1fr;gap:2px 14px;padding:14px 0}.th{width:48px;height:48px;grid-row:span 3}.card .th{width:60px;height:60px;grid-row:auto}.cards{grid-template-columns:1fr;gap:14px}.card{padding:24px 22px}section{padding:40px 6%}.hero{padding:0 7%}}
 </style></head><body>
 <header id="h">
-<nav><a href="#class">CLASS</a><a href="#career">CAREER</a><a href="#visit">SPECIAL</a><a href="#guide">GUIDE</a><a href="network/">NETWORK</a><a href="blog/">BLOG</a><a href="#contact">CONTACT</a></nav></header>
+<nav><a href="#class">CLASS</a><a href="#career">CAREER</a><a href="#visit">SPECIAL</a><a href="#guide">GUIDE</a><a href="network/">NETWORK</a><a href="blog/">BLOG</a><a href="store/">STORE</a><a href="#contact">CONTACT</a></nav></header>
 
 <div class="hero" id="top"><svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="gl" cx="72%" cy="38%" r="45%"><stop offset="0" stop-color="#efe6da" stop-opacity=".16"/><stop offset="1" stop-color="#efe6da" stop-opacity="0"/></radialGradient>
@@ -113,6 +121,12 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 <div class="concept">움직임은 균형을 찾아가는 길입니다.</div>
 <a class="cta" href="#contact">문의하기</a>
 <button class="snd" id="snd" type="button" aria-label="띵샤 소리 듣기">♪ 띵샤 소리</button></div>
+
+<div class="go" role="navigation" aria-label="바로가기"><div>
+<a class="go-card" href="blog/"><i>BLOG</i><b class="serif">블로그</b><span>수업 이야기와 운동 팁</span><em>바로 가기 →</em></a>
+<a class="go-card" href="network/"><i>NETWORK</i><b class="serif">함께한 기관</b><span>공공기관 · 교육기관과 함께한 활동</span><em>바로 가기 →</em></a>
+<a class="go-card" href="store/"><i>STORE · 오픈 준비 중</i><b class="serif">스토어</b><span>수업에서 쓰는 매트 · 소도구 · 의류</span><em>바로 가기 →</em></a>
+</div></div>
 
 <div class="soft"><section id="class" class="rv"><div class="no">01 — CLASS</div><h2 class="serif">수업 종목</h2><p class="hint">카드를 누르면 기본 설명이 열립니다.</p>
 <div class="cards">
