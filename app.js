@@ -1,5 +1,5 @@
 // 앱(홈 화면 설치)으로 쓰는 분들을 위한 공통 기능
-// 1) 휴대폰에서 설치 안내  2) 새 내용이 올라오면 새로고침 안내  3) 서비스 워커 등록(오프라인)
+// 1) 휴대폰에서 설치 안내  2) 새 내용이 올라오면 새로고침 안내  3) 서비스 워커 등록(오프라인)  4) 회원 혜택 아이콘
 // 각 페이지에서 <script src="(상대경로)app.js" data-root="(상대경로)" defer></script> 로 불러옵니다.
 (function () {
   const root = (document.currentScript && document.currentScript.dataset.root) || "./";
@@ -76,4 +76,11 @@
       navigator.serviceWorker.register(root + "sw.js").then(reg => reg.update()).catch(() => {});
     });
   }
+
+  // 3) 회원 혜택 아이콘(로그인 + 수강 할인 쿠폰) — 설정은 member-config.js
+  ["member-config.js", "member.js"].forEach(f => {
+    const s = document.createElement("script");
+    s.src = root + f; s.async = false;
+    document.head.appendChild(s);
+  });
 })();

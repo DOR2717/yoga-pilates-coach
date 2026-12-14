@@ -1,0 +1,169 @@
+// 회원 혜택 아이콘: 상단 메뉴 오른쪽에 쿠폰 아이콘을 넣고,
+// 누르면 로그인(카카오/구글) 안내 또는 로그인한 회원의 수강 할인 쿠폰을 보여 줍니다.
+// app.js 가 member-config.js → member.js 순서로 불러옵니다.
+(function () {
+  const cfg = window.YPC_MEMBER || {};
+  const ready = !!(cfg.url && cfg.anonKey);
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (!header || !nav || document.querySelector(".ypc-mem")) return;
+
+  const css = document.createElement("style");
+  css.textContent = `
+  .ypc-right{display:flex;align-items:center}
+  .ypc-mem{background:none;border:0;color:inherit;cursor:pointer;margin-left:18px;padding:6px;display:flex;opacity:.85;transition:opacity .2s}
+  .ypc-mem:hover,.ypc-mem:focus-visible{opacity:1}
+  .ypc-mem svg{width:21px;height:21px}
+  .ypc-ov{position:fixed;inset:0;z-index:60;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px;
+    font:14px/1.7 "Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;color:#111}
+  .ypc-ov[hidden]{display:none}
+  .ypc-card{position:relative;background:#fbfaf7;border-radius:12px;width:100%;max-width:400px;max-height:86vh;overflow:auto;padding:30px 26px 26px;box-shadow:0 20px 60px -20px #0008}
+  .ypc-card .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;line-height:1;color:#888;cursor:pointer;padding:6px}
+  .ypc-card .no{font-size:11px;letter-spacing:4px;color:#6b6b6b}
+  .ypc-card h2{font-weight:400;font-size:22px;line-height:1.4;margin:4px 0 8px;font-family:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif}
+  .ypc-card p{color:#555;font-size:14px}
+  .ypc-card .btns{display:grid;gap:10px;margin-top:20px}
+  .ypc-card .btn{font:inherit;font-size:14px;border-radius:30px;padding:12px 16px;cursor:pointer;border:1px solid #111;background:#111;color:#fff}
+  .ypc-card .btn.kakao{background:#fee500;border-color:#fee500;color:#191919}
+  .ypc-card .btn.google{background:#fff;border-color:#dadce0;color:#111}
+  .ypc-card .btn.line{background:none;color:#555;border-color:#0003;padding:8px 14px;font-size:13px}
+  .ypc-card .note{font-size:12px;color:#888;margin-top:14px}
+  .ypc-coupon{background:#fff;border:1px dashed #0003;border-radius:8px;padding:16px 16px 14px;margin-top:12px}
+  .ypc-coupon b{font-weight:600;font-size:15px;display:block}
+  .ypc-coupon span.d{display:block;font-size:13px;color:#555;margin-top:2px}
+  .ypc-coupon .code{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .ypc-coupon code{flex:1;background:#f3f1ec;border-radius:6px;padding:7px 10px;font-size:14px;letter-spacing:1px;word-break:break-all}
+  .ypc-coupon .cp{font:inherit;font-size:12px;border:1px solid #111;background:none;border-radius:20px;padding:6px 12px;cursor:pointer}
+  .ypc-coupon i{display:block;font-style:normal;font-size:11.5px;color:#888;margin-top:8px}`;
+  document.head.appendChild(css);
+
+  const TICKET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2.5M14 11v2M14 15.5V18" stroke-linecap="round"/></svg>';
+
+  // 상단 메뉴(nav)와 아이콘을 한 묶음으로 만들어 오른쪽에 둔다
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "ypc-mem";
+  btn.setAttribute("aria-label", "회원 혜택"); btn.setAttribute("aria-haspopup", "dialog");
+  btn.innerHTML = TICKET;
+  const wrap = document.createElement("div");
+  wrap.className = "ypc-right";
+  nav.replaceWith(wrap);
+  wrap.append(nav, btn);
+
+  // 팝업
+  const ov = document.createElement("div");
+  ov.className = "ypc-ov"; ov.hidden = true;
+  const card = document.createElement("div");
+  card.className = "ypc-card"; card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true");
+  card.setAttribute("aria-label", "회원 혜택");
+  ov.appendChild(card);
+  document.body.appendChild(ov);
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  let sb = null, user = null, status = ready ? "loading" : "off", coupons = null, couponsFailed = false, isOpen = false;
+
+  function head(title, desc) {
+    const x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "닫기"); x.onclick = close;
+    card.append(x, el("div", "no", "MEMBER"), el("h2", "", title));
+    if (desc) card.appendChild(el("p", "", desc));
+  }
+  function line(text, fn) {
+    const b = el("button", "btn line", text); b.type = "button"; b.onclick = fn; return b;
+  }
+  function fmtDate(d) { return String(d).replace(/-/g, "."); }
+
+  function render() {
+    card.replaceChildren();
+    if (status === "off") {
+      head("회원 혜택", "회원 로그인은 준비 중입니다. 곧 만나요.");
+    } else if (status === "loading") {
+      head("회원 혜택", "불러오는 중입니다…");
+    } else if (status === "error") {
+      head("연결할 수 없어요", "인터넷 연결을 확인하고 잠시 후 다시 열어 주세요.");
+    } else if (!user) {
+      head("회원 혜택", "로그인하면 수강 할인 쿠폰을 확인할 수 있어요.");
+      const box = el("div", "btns");
+      const k = el("button", "btn kakao", "카카오로 시작하기"); k.type = "button"; k.onclick = () => login("kakao");
+      const g = el("button", "btn google", "Google로 시작하기"); g.type = "button"; g.onclick = () => login("google");
+      box.append(k, g); card.appendChild(box);
+      card.appendChild(el("p", "note", "로그인 시 계정의 이름(닉네임)과 이메일이 회원 확인에만 사용됩니다."));
+    } else {
+      const m = user.user_metadata || {};
+      const name = m.name || m.full_name || m.nickname || m.preferred_username || (user.email ? user.email.split("@")[0] : "회원");
+      head(name + "님, 반갑습니다", "지금 받을 수 있는 수강 할인 쿠폰이에요.");
+      if (coupons === null) {
+        card.appendChild(el("p", "note", "쿠폰을 불러오는 중…"));
+      } else if (couponsFailed) {
+        card.appendChild(el("p", "note", "쿠폰을 불러오지 못했어요. 잠시 후 다시 열어 주세요."));
+      } else if (!coupons.length) {
+        card.appendChild(el("p", "note", "지금 받을 수 있는 쿠폰이 없어요. 새 쿠폰이 생기면 여기에 보여요."));
+      } else {
+        coupons.forEach(c => {
+          const box = el("div", "ypc-coupon");
+          box.appendChild(el("b", "", c.title));
+          if (c.description) box.appendChild(el("span", "d", c.description));
+          if (c.code) {
+            const row = el("div", "code");
+            const cp = el("button", "cp", "복사"); cp.type = "button";
+            cp.onclick = () => {
+              (navigator.clipboard ? navigator.clipboard.writeText(c.code) : Promise.reject())
+                .then(() => { cp.textContent = "복사됨"; }, () => { cp.textContent = "직접 복사해 주세요"; });
+            };
+            row.append(el("code", "", c.code), cp); box.appendChild(row);
+          }
+          if (c.valid_until) box.appendChild(el("i", "", fmtDate(c.valid_until) + "까지"));
+          card.appendChild(box);
+        });
+      }
+      const box = el("div", "btns");
+      box.appendChild(line("로그아웃", logout));
+      card.appendChild(box);
+    }
+  }
+
+  function open() { isOpen = true; ov.hidden = false; render(); loadCoupons(); const x = card.querySelector(".x"); if (x) x.focus(); }
+  function close() { isOpen = false; ov.hidden = true; btn.focus(); }
+  btn.onclick = open;
+  ov.addEventListener("click", e => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) close(); });
+
+  async function login(provider) {
+    if (!sb) return;
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
+    if (error) { status = "error"; render(); }
+  }
+  async function logout() { if (sb) await sb.auth.signOut(); }
+
+  async function loadCoupons() {
+    if (!sb || !user || coupons !== null) return;
+    const { data, error } = await sb.from("coupons").select("title,description,code,valid_until").order("created_at", { ascending: false });
+    couponsFailed = !!error; coupons = error ? [] : (data || []);
+    if (isOpen) render();
+  }
+
+  // 로그인 라이브러리(Supabase)는 설정이 채워져 있을 때만 불러온다
+  if (ready) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    s.onerror = () => { status = "error"; if (isOpen) render(); };
+    s.onload = () => {
+      try {
+        sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+        sb.auth.getSession().then(({ data }) => {
+          user = data.session ? data.session.user : null; status = "ready";
+          if (isOpen) { render(); loadCoupons(); }
+        });
+        sb.auth.onAuthStateChange((_ev, session) => {
+          user = session ? session.user : null; coupons = null; couponsFailed = false; status = "ready";
+          if (isOpen) { render(); loadCoupons(); }
+        });
+      } catch (e) { status = "error"; if (isOpen) render(); }
+    };
+    document.head.appendChild(s);
+  }
+})();
