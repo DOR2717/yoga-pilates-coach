@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커
 // 페이지를 고친 뒤 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = "ypc-v4";
+const CACHE = "ypc-v5";
 const FILES = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const FILES = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {

@@ -73,12 +73,12 @@ HEAD = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="요가 필라테스">
+<meta name="apple-mobile-web-app-title" content="MOVEMENT">
 </head><body>
-<header><a class="logo" href="{up}">YOGA · PILATES</a>
+<header><a class="logo" href="{up}">MOVEMENT STUDIO</a>
 <nav><a href="{up}">HOME</a><a href="{up}blog/" class="on">BLOG</a><a href="{up}network/">NETWORK</a><a href="{up}store/">STORE</a></nav></header>
 """
-FOOT = """<footer>© 2026</footer>
+FOOT = """<footer>© MOVEMENT STUDIO</footer>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{up}sw.js"));</script>
 </body></html>
 """
@@ -93,7 +93,7 @@ POSTS.sort(key=lambda p: p["date"], reverse=True)
 
 # 목록
 up = "../"
-lst = HEAD.format(title="블로그 | 요가 · 필라테스 · 자이로토닉", desc="요가, 필라테스, 자이로토닉, 아동발달 이야기와 운동 팁", up=up)
+lst = HEAD.format(title="블로그 | MOVEMENT STUDIO", desc="요가, 필라테스, 자이로토닉, 아동발달 이야기와 운동 팁", up=up)
 lst += '<main><div class="no">BLOG</div><h1 class="serif">움직임 이야기</h1>'
 lst += '<p class="lead">수업에서 나누는 이야기와 일상에서 해 볼 수 있는 운동 팁을 기록합니다.</p>'
 lst += '<div class="posts">' + "\n".join(card(p, "posts/") for p in POSTS) + "</div></main>\n"
@@ -103,7 +103,7 @@ open(os.path.join(root, "blog", "index.html"), "w", encoding="utf-8").write(lst)
 # 글
 up = "../../"
 for i, p in enumerate(POSTS):
-    h = HEAD.format(title=f'{p["title"]} | 블로그', desc=html.escape(p["summary"]), up=up)
+    h = HEAD.format(title=f'{p["title"]} | MOVEMENT STUDIO 블로그', desc=html.escape(p["summary"]), up=up)
     h += f'<main><article><div class="meta"><span class="tag" style="--c:{CAT[p["cat"]]}">{p["cat"]}</span>{p["date"]}</div>'
     h += f'<h1 class="serif">{html.escape(p["title"])}</h1><div class="body">{p["body"]}</div>'
     h += '<div class="ask"><p>수업이나 특강이 궁금하시면 편하게 문의해 주세요.</p>'
