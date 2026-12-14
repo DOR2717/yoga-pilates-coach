@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커
 // 페이지를 고친 뒤 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = "ypc-v1";
+const CACHE = "ypc-v2";
 const FILES = [
   "./",
   "./index.html",
@@ -9,7 +9,12 @@ const FILES = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png"
+  "./icons/favicon-32.png",
+  "./blog/",
+  "./blog/blog.css",
+  "./blog/posts/desk-stretch.html",
+  "./blog/posts/yoga-vs-pilates.html",
+  "./blog/posts/gyrotonic-first.html"
 ];
 
 self.addEventListener("install", e => {
@@ -31,8 +36,8 @@ self.addEventListener("fetch", e => {
     // 페이지: 최신 내용을 먼저 받고, 오프라인이면 저장본을 보여 줌
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", copy)); return res; })
-        .catch(() => caches.match("./index.html"))
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("./index.html")))
     );
     return;
   }
