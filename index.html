@@ -29,6 +29,7 @@ h2{font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:4px 0 0}
 .ing span{letter-spacing:0;font-weight:400;color:#555}
 @keyframes bl{50%{opacity:.25}}
 .sub{color:var(--g);max-width:520px;margin-bottom:54px}
+.hint{font-size:13px;color:var(--g);margin:10px 0 18px}
 .items{border-top:1px solid var(--k)}
 .item:has(.th:empty){grid-template-columns:130px 1fr 1.6fr}.th:empty{display:none}.th{width:56px;height:56px;display:block}.th svg{width:100%;height:100%;display:block}
 .item{display:grid;grid-template-columns:56px 110px 1fr 1.6fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--l);align-items:baseline;transition:.25s}
@@ -36,6 +37,14 @@ h2{font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:4px 0 0}
 .item i{font-style:normal;font-size:13px;color:var(--g);letter-spacing:2px}
 .item h3{font-weight:500;font-size:21px}
 .item p{color:#555;font-size:14px;line-height:1.6}
+.k{position:relative;cursor:pointer;padding-right:36px}
+.k:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.pl{position:absolute;right:6px;top:14px;font-size:24px;font-weight:300;line-height:1;transition:.25s}
+.k.open .pl{transform:rotate(45deg)}
+.more{grid-column:1/-1;display:none;margin-top:6px;padding:22px 24px;background:#f6f4f0;border-left:2px solid var(--k);cursor:default}
+.k.open .more{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.more h4{font-size:12px;letter-spacing:2px;color:var(--g);font-weight:600;margin-bottom:4px}
+.more p{font-size:14px;color:#333;line-height:1.7}
 .band{height:130px;line-height:0}.band svg{width:100%;height:100%}
 .dark{background:var(--k);color:#fff;max-width:none}
 .dark>div{max-width:1040px;margin:auto}
@@ -55,7 +64,7 @@ form button:hover{background:#333}
 .info{margin-top:26px;color:var(--g);font-size:14px}
 footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size:12px;color:var(--g);letter-spacing:2px}
 .rv{opacity:0;transform:translateY(24px);transition:1s}.rv.in{opacity:1;transform:none}
-@media(max-width:700px){.cols{grid-template-columns:1fr}.cols div:last-child{grid-column:auto}.band{height:80px}.item:has(.th:empty){grid-template-columns:1fr}nav a{margin-left:14px;font-size:12px}nav a:nth-child(3){display:none}.hero small{letter-spacing:2px;font-size:11px}.item{grid-template-columns:48px 1fr;gap:2px 14px;padding:14px 0}.th{width:48px;height:48px;grid-row:span 3}section{padding:40px 6%}.hero{padding:0 7%}}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.cols div:last-child{grid-column:auto}.band{height:80px}.item:has(.th:empty){grid-template-columns:1fr}nav a{margin-left:14px;font-size:12px}nav a:nth-child(3){display:none}.hero small{letter-spacing:2px;font-size:11px}.item{grid-template-columns:48px 1fr;gap:2px 14px;padding:14px 0}.th{width:48px;height:48px;grid-row:span 3}.k.open .more{grid-template-columns:1fr;gap:14px}.pl{top:12px}section{padding:40px 6%}.hero{padding:0 7%}}
 </style></head><body>
 <header id="h">
 <nav><a href="#class">CLASS</a><a href="#career">CAREER</a><a href="#visit">SPECIAL</a><a href="#guide">GUIDE</a><a href="#contact">CONTACT</a></nav></header>
@@ -78,12 +87,16 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 <a class="cta" href="#contact">문의하기</a>
 <button class="snd" id="snd" type="button" aria-label="띵샤 소리 듣기">♪ 띵샤 소리</button></div>
 
-<section id="class" class="rv"><div class="no">01 — CLASS</div><h2 class="serif">수업 종목</h2><div style="height:20px"></div>
+<section id="class" class="rv"><div class="no">01 — CLASS</div><h2 class="serif">수업 종목</h2><p class="hint">종목을 누르면 기본 설명이 열립니다.</p>
 <div class="items">
-<div class="item"><span class="th"><svg viewBox="0 0 120 120"><circle cx="60" cy="52" r="26" fill="#f1e7da"/><path d="M8 84 H112" stroke="#111" stroke-width="1.5"/><path d="M22 96 H98 M36 108 H84" stroke="#111" stroke-opacity=".35" stroke-width="1.5"/><path d="M60 8 V22 M24 24 l9 9 M96 24 l-9 9" stroke="#111" stroke-width="1.5"/></svg></span><i>YOGA</i><h3>요가</h3><p>호흡과 자세로 몸의 긴장을 풀고 유연성과 안정감을 기릅니다.</p></div>
-<div class="item"><span class="th"><svg viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" fill="#ececec"/><path d="M60 14 V106" stroke="#111" stroke-width="1.5"/><circle cx="60" cy="60" r="30" fill="none" stroke="#111" stroke-width="1.5"/><path d="M14 60 H106" stroke="#111" stroke-opacity=".35" stroke-width="1.5"/><circle cx="60" cy="60" r="5" fill="#111"/></svg></span><i>PILATES</i><h3>필라테스</h3><p>코어와 정렬에 집중해 바른 자세와 근력을 만듭니다.</p></div>
-<div class="item"><span class="th"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#111"/><path d="M60 60 m0 0 a6 6 0 1 1 0 -12 a14 14 0 1 1 -14 14 a24 24 0 1 1 24 24 a36 36 0 1 1 -36 -36" fill="none" stroke="#e9d9c4" stroke-width="1.6"/></svg></span><i>GYROTONIC</i><h3>자이로토닉</h3><p>원형·나선형의 부드러운 움직임과 호흡으로 척추의 가동성과 몸의 연결감을 높입니다.</p></div>
-<div class="item"><span class="th"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e5ebf0"/><circle cx="30" cy="84" r="10" fill="#111"/><circle cx="56" cy="70" r="16" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="90" cy="48" r="24" fill="#f1e7da" stroke="#111" stroke-width="1.5"/><path d="M14 104 H106" stroke="#111" stroke-width="1.5"/></svg></span><i>CHILD</i><h3>아동발달</h3><p>움직임 중심의 1:1 맞춤 프로그램으로 균형·자세·신체 발달과 정서·사회성 발달을 돕습니다.</p></div>
+<div class="item k" tabindex="0" role="button" aria-expanded="false"><span class="th"><svg viewBox="0 0 120 120"><circle cx="60" cy="52" r="26" fill="#f1e7da"/><path d="M8 84 H112" stroke="#111" stroke-width="1.5"/><path d="M22 96 H98 M36 108 H84" stroke="#111" stroke-opacity=".35" stroke-width="1.5"/><path d="M60 8 V22 M24 24 l9 9 M96 24 l-9 9" stroke="#111" stroke-width="1.5"/></svg></span><i>YOGA</i><h3>요가</h3><p>호흡과 자세로 몸의 긴장을 풀고 유연성과 안정감을 기릅니다.</p><b class="pl">+</b>
+<div class="more"><div><h4>무엇인가요</h4><p>고대 인도에서 시작된 심신 수련입니다. 자세, 호흡, 명상을 함께 다루며 몸을 늘리고 마음을 가라앉히는 데 중점을 둡니다.</p></div><div><h4>이런 분께</h4><p>몸이 뻣뻣하거나 긴장이 잦은 분, 호흡과 휴식을 배우고 싶은 분, 운동이 처음인 분께 잘 맞습니다.</p></div><div><h4>수업 흐름과 준비</h4><p>호흡과 준비 동작 → 자세 이어가기 → 마무리 이완 순서로 진행합니다. 편한 복장이면 충분하고, 식후 바로는 피해 주세요.</p></div></div></div>
+<div class="item k" tabindex="0" role="button" aria-expanded="false"><span class="th"><svg viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" fill="#ececec"/><path d="M60 14 V106" stroke="#111" stroke-width="1.5"/><circle cx="60" cy="60" r="30" fill="none" stroke="#111" stroke-width="1.5"/><path d="M14 60 H106" stroke="#111" stroke-opacity=".35" stroke-width="1.5"/><circle cx="60" cy="60" r="5" fill="#111"/></svg></span><i>PILATES</i><h3>필라테스</h3><p>코어와 정렬에 집중해 바른 자세와 근력을 만듭니다.</p><b class="pl">+</b>
+<div class="more"><div><h4>무엇인가요</h4><p>20세기 초 조지프 필라테스가 만든 운동입니다. 몸통(코어)의 힘과 몸의 정렬, 호흡을 바탕으로 천천히 정확하게 움직입니다.</p></div><div><h4>이런 분께</h4><p>자세를 바로잡고 싶은 분, 몸통 근력을 기르고 싶은 분, 앉아서 지내는 시간이 긴 분께 잘 맞습니다.</p></div><div><h4>수업 흐름과 준비</h4><p>매트 또는 기구에서 호흡과 정렬 확인 → 동작 진행 → 정리 순서로 진행합니다. 몸에 붙는 편한 복장을 권합니다.</p></div></div></div>
+<div class="item k" tabindex="0" role="button" aria-expanded="false"><span class="th"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#111"/><path d="M60 60 m0 0 a6 6 0 1 1 0 -12 a14 14 0 1 1 -14 14 a24 24 0 1 1 24 24 a36 36 0 1 1 -36 -36" fill="none" stroke="#e9d9c4" stroke-width="1.6"/></svg></span><i>GYROTONIC</i><h3>자이로토닉</h3><p>원형·나선형의 부드러운 움직임과 호흡으로 척추의 가동성과 몸의 연결감을 높입니다.</p><b class="pl">+</b>
+<div class="more"><div><h4>무엇인가요</h4><p>원형과 나선형의 움직임을 호흡에 맞춰 이어 가는 운동입니다. 전용 기구를 쓰며 관절과 척추를 부드럽게 움직이는 데 중점을 둡니다.</p></div><div><h4>이런 분께</h4><p>몸을 크게, 부드럽게 쓰고 싶은 분, 척추와 관절의 움직임을 느끼고 싶은 분께 잘 맞습니다.</p></div><div><h4>수업 흐름과 준비</h4><p>호흡과 기본 움직임 익히기 → 기구에서 흐름 이어가기 → 정리 순서로 진행합니다. 움직이기 편한 복장이면 됩니다.</p></div></div></div>
+<div class="item k" tabindex="0" role="button" aria-expanded="false"><span class="th"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#e5ebf0"/><circle cx="30" cy="84" r="10" fill="#111"/><circle cx="56" cy="70" r="16" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="90" cy="48" r="24" fill="#f1e7da" stroke="#111" stroke-width="1.5"/><path d="M14 104 H106" stroke="#111" stroke-width="1.5"/></svg></span><i>CHILD</i><h3>아동발달</h3><p>움직임 중심의 1:1 맞춤 프로그램으로 균형·자세·신체 발달과 정서·사회성 발달을 돕습니다.</p><b class="pl">+</b>
+<div class="more"><div><h4>무엇인가요</h4><p>놀이와 움직임을 통해 아이의 균형, 자세, 신체 발달과 정서·사회성 발달을 돕는 1:1 맞춤 프로그램입니다.</p></div><div><h4>이런 아이에게</h4><p>몸 쓰기가 서툴거나 자세·균형이 걱정되는 아이, 또래와 어울리며 몸으로 표현하는 경험이 필요한 아이에게 맞춰 진행합니다.</p></div><div><h4>수업 흐름과 준비</h4><p>첫 상담에서 아이의 상태와 보호자의 바람을 듣고, 아이에 맞는 놀이형 활동으로 진행합니다. 편한 복장을 준비해 주세요.</p></div></div></div>
 </div></section>
 
 <section id="career" class="rv"><div class="no">02 — CAREER</div><h2 class="serif">경력사항</h2><div class="ing">ING <span>매년 진행중</span></div><div style="height:20px"></div>
@@ -134,6 +147,12 @@ document.getElementById("f").onsubmit=e=>{e.preventDefault();
 const h=document.getElementById("h"),sc=()=>h.classList.toggle("on",scrollY>40);addEventListener("scroll",sc);sc();
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
 document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+// 수업 종목 기본 설명 열기/닫기
+document.querySelectorAll(".k").forEach(el=>{
+ const tg=()=>{const o=el.classList.toggle("open");el.setAttribute("aria-expanded",o)};
+ el.addEventListener("click",e=>{if(!e.target.closest(".more"))tg()});
+ el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===el){e.preventDefault();tg()}});
+});
 // 띵샤 느낌의 묵직한 종소리 (파일 없이 코드로 생성)
 let ac;
 function ting(){
