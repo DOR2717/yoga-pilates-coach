@@ -1,9 +1,11 @@
 // 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커
 // 페이지를 고친 뒤 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = "ypc-v7";
+const CACHE = "ypc-v8";
 const FILES = [
   "./",
   "./index.html",
+  "./app.js",
+  "./offline.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -39,7 +41,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(
       fetch(req)
         .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("./index.html")))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("./offline.html")))
     );
     return;
   }

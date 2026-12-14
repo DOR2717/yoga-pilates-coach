@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인터넷 연결 없음 | MOVEMENT STUDIO</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaf7">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fbfaf7;color:#111;line-height:1.8;word-break:keep-all;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 6%}
+.box{max-width:420px;text-align:center}
+.logo{font-size:12px;letter-spacing:4px;color:#6b6b6b;margin-bottom:28px}
+svg{width:64px;height:64px;margin-bottom:18px}
+h1{font-family:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;font-weight:400;font-size:26px;margin-bottom:10px}
+p{color:#555;font-size:15px}
+.btns{display:grid;gap:10px;margin-top:30px}
+a,button{display:block;font:inherit;font-size:14px;letter-spacing:1px;border-radius:40px;padding:13px;cursor:pointer;text-decoration:none}
+button{background:#111;color:#fff;border:0}
+a{border:1px solid #111;color:#111}
+small{display:block;margin-top:22px;font-size:12px;color:#888}
+</style>
+</head><body>
+<div class="box">
+<div class="logo">MOVEMENT STUDIO</div>
+<svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="1.6" aria-hidden="true"><path d="M8 26a34 34 0 0 1 48 0M16 34a22 22 0 0 1 32 0M24 42a10 10 0 0 1 16 0"/><circle cx="32" cy="50" r="2.5" fill="#111"/><path d="M12 12l40 40" stroke-opacity=".5"/></svg>
+<h1>인터넷에 연결되어 있지 않아요</h1>
+<p>와이파이나 데이터 연결을 확인한 뒤 다시 시도해 주세요. 전에 열어 본 페이지는 연결 없이도 볼 수 있어요.</p>
+<div class="btns">
+<button type="button" onclick="location.reload()">다시 시도</button>
+<a href="./" data-p="">홈 (저장된 화면)</a>
+<a href="./blog/" data-p="blog/">블로그 (저장된 화면)</a>
+</div>
+<small>연결되면 이 화면 대신 원래 페이지가 열려요.</small>
+</div>
+<script>
+// 이 화면은 어느 주소에서든 보일 수 있어서, 링크를 앱의 기준 주소로 맞춥니다.
+if("serviceWorker" in navigator)navigator.serviceWorker.getRegistration().then(r=>{if(r)document.querySelectorAll("a[data-p]").forEach(a=>a.href=r.scope+a.dataset.p)});
+</script>
+</body></html>

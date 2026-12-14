@@ -215,6 +215,6 @@ function ting(){
   o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)}));
 }
 document.getElementById("snd").onclick=ting;
-// 앱(PWA)으로 설치·오프라인 사용
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
-</script></body></html>
+</script>
+<script src="app.js" data-root="./" defer></script>
+</body></html>

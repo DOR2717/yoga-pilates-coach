@@ -31,7 +31,7 @@ for path in html_files():
         if not os.path.exists(target):
             broken.append(f"{os.path.relpath(path, root)} -> {ref}")
     if os.path.relpath(path, root).startswith("blog"):
-        for need in ('rel="manifest"', 'name="theme-color"', 'rel="apple-touch-icon"', "serviceWorker"):
+        for need in ('rel="manifest"', 'name="theme-color"', 'rel="apple-touch-icon"', 'app.js"'):
             if need not in s:
                 problems.append(f"{os.path.relpath(path, root)} missing {need}")
 
@@ -104,6 +104,20 @@ for pg, need in pages.items():
     for n in need:
         if f'href="{n}"' not in t:
             p2.append(f"{pg} has no link to {n}")
+# --- app helpers: every public page loads app.js, sw caches app.js + offline page ---
+for pg in ["index.html", "blog/index.html", "blog/posts/desk-stretch.html", "network/index.html", "store/index.html"]:
+    fp = os.path.join(root, pg)
+    if os.path.exists(fp):
+        t = open(fp, encoding="utf-8").read()
+        if 'app.js"' not in t:
+            p2.append(f"{pg} does not load app.js")
+        if "serviceWorker.register" in t:
+            p2.append(f"{pg} still registers the service worker inline")
+for f in ['"./app.js"', '"./offline.html"']:
+    if f not in sw:
+        p2.append(f"sw.js does not cache {f}")
+if "offline.html" not in sw.split("respondWith")[1] if "respondWith" in sw else True:
+    p2.append("sw.js navigation fallback is not offline.html")
 for b in p2:
     print("FAIL", b)
 print(f"network: {len(p2)} problems")

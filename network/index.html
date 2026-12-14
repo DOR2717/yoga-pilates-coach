@@ -147,6 +147,6 @@ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.di
  filter=b.dataset.type;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(sel)pick(sel);else apply()});
 draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js"));
 </script>
+<script src="../app.js" data-root="../" defer></script>
 </body></html>

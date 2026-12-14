@@ -79,7 +79,7 @@ HEAD = """<!DOCTYPE html>
 <nav><a href="{up}">HOME</a><a href="{up}blog/" class="on">BLOG</a><a href="{up}network/">NETWORK</a><a href="{up}store/">STORE</a></nav></header>
 """
 FOOT = """<footer>© MOVEMENT STUDIO</footer>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{up}sw.js"));</script>
+<script src="{up}app.js" data-root="{up}" defer></script>
 </body></html>
 """
 

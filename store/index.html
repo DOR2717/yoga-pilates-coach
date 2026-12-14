@@ -99,6 +99,6 @@ const chips=document.getElementById("chips");
 chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
  chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
  document.querySelectorAll("#shop .item").forEach(li=>li.hidden=!(c.dataset.cat==="all"||li.dataset.cat===c.dataset.cat))});
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js"));
 </script>
+<script src="../app.js" data-root="../" defer></script>
 </body></html>
