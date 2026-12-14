@@ -8,6 +8,7 @@
 - 새 글을 추가하면 sw.js 의 FILES 에도 주소를 넣고 CACHE 버전을 하나 올리세요.
 """
 import os, sys, html
+BASE = "https://dor2717.github.io/yoga-pilates-coach/"
 root = sys.argv[1]
 CAT = {"요가": "#fbf8f3", "필라테스": "#f5f8fa", "자이로토닉": "#f7f6fa", "아동발달": "#fbf6f4"}
 
@@ -66,6 +67,15 @@ HEAD = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOVEMENT STUDIO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="https://dor2717.github.io/yoga-pilates-coach/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{up}blog/blog.css">
 <link rel="manifest" href="{up}manifest.webmanifest">
 <meta name="theme-color" content="#fbfaf7">
@@ -93,7 +103,7 @@ POSTS.sort(key=lambda p: p["date"], reverse=True)
 
 # 목록
 up = "../"
-lst = HEAD.format(title="블로그 | MOVEMENT STUDIO", desc="요가, 필라테스, 자이로토닉, 아동발달 이야기와 운동 팁", up=up)
+lst = HEAD.format(title="블로그 | MOVEMENT STUDIO", desc="요가, 필라테스, 자이로토닉, 아동발달 이야기와 운동 팁", up=up, canon=BASE + "blog/")
 lst += '<main><div class="no">BLOG</div><h1 class="serif">움직임 이야기</h1>'
 lst += '<p class="lead">수업에서 나누는 이야기와 일상에서 해 볼 수 있는 운동 팁을 기록합니다.</p>'
 lst += '<div class="posts">' + "\n".join(card(p, "posts/") for p in POSTS) + "</div></main>\n"
@@ -103,7 +113,7 @@ open(os.path.join(root, "blog", "index.html"), "w", encoding="utf-8").write(lst)
 # 글
 up = "../../"
 for i, p in enumerate(POSTS):
-    h = HEAD.format(title=f'{p["title"]} | MOVEMENT STUDIO 블로그', desc=html.escape(p["summary"]), up=up)
+    h = HEAD.format(title=html.escape(f'{p["title"]} | MOVEMENT STUDIO 블로그'), desc=html.escape(p["summary"]), up=up, canon=BASE + "blog/posts/" + p["slug"] + ".html")
     h += f'<main><article><div class="meta"><span class="tag" style="--c:{CAT[p["cat"]]}">{p["cat"]}</span>{p["date"]}</div>'
     h += f'<h1 class="serif">{html.escape(p["title"])}</h1><div class="body">{p["body"]}</div>'
     h += '<div class="ask"><p>수업이나 특강이 궁금하시면 편하게 문의해 주세요.</p>'

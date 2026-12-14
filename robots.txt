@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dor2717.github.io/yoga-pilates-coach/sitemap.xml
