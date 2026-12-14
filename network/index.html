@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>함께한 기관 | 요가 · 필라테스 · 자이로토닉</title>
+<meta name="description" content="함께 활동해 온 공공기관, 교육기관, 업체, 연구소">
+<link rel="stylesheet" href="../blog/blog.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="요가 필라테스">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:inherit;font-size:13px;letter-spacing:1px;background:#fff;border:1px solid #0000001f;border-radius:30px;padding:6px 16px;cursor:pointer;color:var(--k);display:inline-flex;align-items:center;gap:8px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#111);border:1px solid #0000002a}
+.chip[data-type="all"]::before{display:none}
+.chip[aria-pressed="true"]{background:var(--k);color:#fff;border-color:var(--k)}
+.chip:disabled{opacity:.4;cursor:default}
+.chip small{font-size:11px;opacity:.7}
+.map{margin-top:22px;background:#fff;border-radius:6px;padding:8px}
+.map svg{display:block;width:100%;height:auto}
+.map line{stroke:#111;stroke-opacity:.18;stroke-width:1;transition:stroke-opacity .3s}
+.map line.hi{stroke-opacity:.8;stroke-width:1.4}
+.map g.n{cursor:pointer;transition:opacity .3s}
+.map g.n circle{stroke:#111;stroke-width:1}
+.map g.n:focus{outline:none}.map g.n:focus-visible circle{stroke-width:2.5}
+.map g.n text{font-size:13px;fill:#111}
+.map g.n text.s{font-size:11px;fill:#6b6b6b}
+.map g.n.act text{font-size:12px;letter-spacing:.5px}
+.map g.n.sel circle{stroke-width:2.2}
+.map .dim{opacity:.18}
+.info{min-height:56px;margin-top:14px;padding:14px 18px;border-left:2px solid var(--k);background:#fff;font-size:14px;color:#444}
+.info b{font-weight:600;color:var(--k)}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+.grp{background:#fff;border-radius:6px;padding:24px 24px 20px;border-top:3px solid var(--c)}
+.grp h2{font-size:12px;letter-spacing:3px;color:var(--g);font-weight:600;margin-bottom:10px}
+.grp ul{list-style:none;padding:0}
+.grp li{padding:10px 0;border-top:1px solid var(--l)}
+.grp li:first-child{border-top:0}
+.grp li b{font-weight:500;font-size:16px}
+.grp li small{font-size:13px;color:var(--g)}
+.grp li span{display:block;font-size:13px;color:#555}
+.grp .wait{color:var(--g);font-size:14px}
+@media(max-width:700px){.list{grid-template-columns:1fr;gap:12px}.map{padding:0}.map g.n text{font-size:12px}}
+</style>
+</head><body>
+<header><a class="logo" href="../">YOGA · PILATES</a>
+<nav><a href="../">HOME</a><a href="../blog/">BLOG</a><a href="./" class="on">NETWORK</a><a href="../#contact">CONTACT</a></nav></header>
+<main>
+<div class="no">NETWORK</div><h1 class="serif">함께한 기관</h1>
+<p class="lead">공공기관, 교육기관, 업체, 연구소와 함께해 온 활동입니다. 지도에서 기관이나 활동을 누르면 이어진 곳이 보입니다.</p>
+
+<div class="chips" id="chips" role="group" aria-label="분류">
+<button class="chip" data-type="all" aria-pressed="true">전체</button>
+</div>
+
+<div class="map" id="map"><svg id="svg" role="group" aria-label="기관과 활동 연결 지도"></svg></div>
+<p class="info" id="info" aria-live="polite">기관이나 활동을 눌러 보세요.</p>
+
+<div class="list">
+<div class="grp" data-type="공공기관" style="--c:#e3ebf1"><h2>공공기관</h2><ul>
+<li data-act="저소득 예산 지원 프로그램"><b>수성구청</b> <span>저소득 예산 지원 프로그램 · 1회 이상 수술 경험자 10명 대상</span></li>
+</ul></div>
+<div class="grp" data-type="교육기관" style="--c:#f1e8dc"><h2>교육기관</h2><ul>
+<li data-act="대학 특강"><b>영남대학교</b> <small>재활학과</small><span>대학 특강</span></li>
+<li data-act="대학 특강"><b>영산대학교</b> <small>재활학과</small><span>대학 특강</span></li>
+<li data-act="대학 특강"><b>수성대학교</b> <small>치료재활학과</small><span>대학 특강</span></li>
+<li data-act="방학 특강"><b>대구중학교</b> <span>방학 특강</span></li>
+<li data-act="견학 프로그램"><b>유치원</b> <span>견학 프로그램 · 300명 규모</span></li>
+</ul></div>
+<div class="grp" data-type="업체" style="--c:#ebe6f1"><h2>업체</h2><p class="wait">함께할 곳을 기다립니다.</p></div>
+<div class="grp" data-type="연구소" style="--c:#f1e3e0"><h2>연구소</h2><p class="wait">함께할 곳을 기다립니다.</p></div>
+</div><!--/list-->
+
+<div class="ask"><p>함께 활동하실 기관 · 업체 · 연구소를 기다립니다.</p><a class="cta" href="../#contact">문의하기</a></div>
+</main>
+<footer>© 2026</footer>
+<script>
+// 아래 목록(HTML)이 유일한 데이터입니다. 기관을 추가하려면 목록에 <li>만 한 줄 더하면 지도도 자동으로 그려집니다.
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("svg"),info=document.getElementById("info");
+const orgs=[],acts=new Map(),types=[];
+document.querySelectorAll(".grp").forEach(g=>{
+ const t={name:g.dataset.type,color:getComputedStyle(g).getPropertyValue("--c").trim(),count:0};types.push(t);
+ g.querySelectorAll("li").forEach(li=>{
+  const o={id:"o"+orgs.length,kind:"org",type:t.name,color:t.color,name:li.querySelector("b").textContent,
+   sub:(li.querySelector("small")||{}).textContent||"",act:li.dataset.act,note:li.querySelector("span").textContent};
+  orgs.push(o);t.count++;
+  if(!acts.has(o.act))acts.set(o.act,{id:"a"+acts.size,kind:"act",name:o.act,orgs:[]});
+  acts.get(o.act).orgs.push(o);
+ });
+});
+// 활동별로 기관을 모아 원 둘레에 배치
+const ordered=[...acts.values()].flatMap(a=>a.orgs);
+let nodes=[],lines=[],sel=null,filter="all";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function label(g,x,y,anchor,a,b){const t=el("text",{x,y,"text-anchor":anchor},g);t.textContent=a;
+ if(b){const s=el("text",{x,y:y+15,"text-anchor":anchor,class:"s"},g);s.textContent=b}}
+function draw(){
+ svg.textContent="";nodes=[];lines=[];
+ const W=svg.parentNode.clientWidth||800,small=W<600,H=small?Math.round(W*1.1):560,cx=W/2,cy=H/2;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const R2=Math.min(W,H)/2-(small?62:78),R1=R2*.52,gl=el("g",{},svg),gn=el("g",{},svg);
+ const pos={},n=ordered.length;
+ ordered.forEach((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;pos[o.id]={x:cx+R2*Math.cos(a),y:cy+R2*Math.sin(a),a}});
+ acts.forEach(a=>{const xs=a.orgs.map(o=>pos[o.id].a),m=xs.reduce((s,v)=>s+v,0)/xs.length;pos[a.id]={x:cx+R1*Math.cos(m),y:cy+R1*Math.sin(m),a:m}});
+ const line=(p,q,ids)=>{const l=el("line",{x1:p.x,y1:p.y,x2:q.x,y2:q.y},gl);l.dataset.ids=ids;lines.push(l)};
+ acts.forEach(a=>{line({x:cx,y:cy},pos[a.id],"c "+a.id);a.orgs.forEach(o=>line(pos[a.id],pos[o.id],a.id+" "+o.id))});
+ // 가운데
+ const c=el("g",{class:"n ctr"},gn);el("circle",{cx,cy,r:6,fill:"#111"},c);label(c,cx,cy+22,"middle","함께한 활동");
+ const node=(d,cls,r,fill)=>{const g=el("g",{class:"n "+cls,tabindex:0,role:"button"},gn);g.dataset.id=d.id;g.setAttribute("aria-label",d.name+(d.sub?" "+d.sub:""));
+  const p=pos[d.id];el("circle",{cx:p.x,cy:p.y,r,fill},g);
+  const cos=Math.cos(p.a),sin=Math.sin(p.a),off=r+8,
+   anchor=Math.abs(cos)<.3?"middle":cos>0?"start":"end",
+   lx=p.x+cos*off,ly=p.y+sin*off+(Math.abs(cos)<.3?(sin>0?12:-(d.sub?20:6)):4);
+  label(g,lx,ly,anchor,d.name,d.sub);
+  g.addEventListener("click",()=>pick(d));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(d)}});
+  nodes.push({g,d});};
+ acts.forEach(a=>node(a,"act",7,"#fff"));
+ ordered.forEach(o=>node(o,"org",small?11:14,o.color));
+ apply();
+}
+function related(d){const s=new Set([d.id]);
+ if(d.kind==="act")d.orgs.forEach(o=>s.add(o.id));else s.add(acts.get(d.act).id);return s}
+function apply(){
+ const vis=new Set(ordered.filter(o=>filter==="all"||o.type===filter).map(o=>o.id));
+ acts.forEach(a=>{if(a.orgs.some(o=>vis.has(o.id)))vis.add(a.id)});
+ const on=sel?related(sel):null;
+ nodes.forEach(({g,d})=>{g.classList.toggle("dim",!vis.has(d.id)||(on&&!on.has(d.id)));g.classList.toggle("sel",sel===d)});
+ lines.forEach(l=>{const ids=l.dataset.ids.split(" "),both=ids.every(i=>i==="c"||vis.has(i));
+  const hi=on&&ids.every(i=>i==="c"||on.has(i));l.classList.toggle("dim",!both||(on&&!hi));l.classList.toggle("hi",!!hi)});
+}
+function pick(d){
+ sel=sel===d?null:d;apply();
+ if(!sel){info.textContent="기관이나 활동을 눌러 보세요.";return}
+ info.innerHTML=d.kind==="org"
+  ?`<b>${d.name}${d.sub?" "+d.sub:""}</b> · ${d.type}<br>${d.note}`
+  :`<b>${d.name}</b><br>함께한 곳: ${d.orgs.map(o=>o.name+(o.sub?" "+o.sub:"")).join(", ")}`;
+}
+// 분류 필터
+const chips=document.getElementById("chips");
+types.forEach(t=>{const b=document.createElement("button");b.className="chip";b.dataset.type=t.name;b.style.setProperty("--c",t.color);
+ b.setAttribute("aria-pressed","false");b.innerHTML=t.count?`${t.name} <small>${t.count}</small>`:`${t.name} <small>준비 중</small>`;
+ if(!t.count)b.disabled=true;chips.appendChild(b)});
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;
+ filter=b.dataset.type;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(sel)pick(sel);else apply()});
+draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js"));
+</script>
+</body></html>
