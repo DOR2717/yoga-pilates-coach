@@ -95,7 +95,7 @@
       updateSocial(box);
       let signup=false;
       const toggle=line("이메일 로그인",()=>choose(false));
-      const join=line("블로그 주소 입력 · 회원가입",()=>choose(true));
+      const join=line("블로그 회원가입",()=>choose(true));
       box.append(toggle,join);
       function choose(mode){
         const hide=signup===mode&&!form.hidden;
