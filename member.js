@@ -1,5 +1,5 @@
 // 회원 혜택 아이콘: 상단 메뉴 오른쪽에 쿠폰 아이콘을 넣고,
-// 누르면 로그인(카카오/구글) 안내 또는 로그인한 회원의 수강 할인 쿠폰을 보여 줍니다.
+// 누르면 로그인(카카오/이메일) 안내 또는 로그인한 회원의 수강 할인 쿠폰을 보여 줍니다.
 // app.js 가 member-config.js → member.js 순서로 불러옵니다.
 (function () {
   const cfg = window.YPC_MEMBER || {};
@@ -27,7 +27,6 @@
   .ypc-card .btns{display:grid;gap:10px;margin-top:20px}
   .ypc-card .btn{font:inherit;font-size:14px;border-radius:30px;padding:12px 16px;cursor:pointer;border:1px solid #111;background:#111;color:#fff}
   .ypc-card .btn.kakao{background:#fee500;border-color:#fee500;color:#191919}
-  .ypc-card .btn.google{background:#fff;border-color:#dadce0;color:#111}
   .ypc-card .btn.line{background:none;color:#555;border-color:#0003;padding:8px 14px;font-size:13px}
   .ypc-card .note{font-size:12px;color:#888;margin-top:14px}
   .ypc-coupon{background:#fff;border:1px dashed #0003;border-radius:8px;padding:16px 16px 14px;margin-top:12px}
@@ -92,8 +91,7 @@
       head("회원 혜택", "로그인하면 수강 할인 쿠폰을 확인할 수 있어요.");
       const box = el("div", "btns");
       const k = el("button", "btn kakao", "카카오로 시작하기"); k.type = "button"; k.onclick = () => login("kakao");
-      const g = el("button", "btn google", "Google로 시작하기"); g.type = "button"; g.onclick = () => login("google");
-      box.append(k,g);
+      box.append(k);
       updateSocial(box);
       const toggle=line("이메일로 로그인 · 회원가입",()=>{
         form.hidden=!form.hidden;
@@ -182,7 +180,7 @@
       updateSocial(card);
     }).catch(()=>{providers=false;updateSocial(card)});
   function updateSocial(root){
-    for(const [key,label] of [["kakao","카카오"],["google","Google"]]){
+    for(const [key,label] of [["kakao","카카오"]]){
       const button=root.querySelector("."+key);
       if(!button)continue;
       button.disabled=providers?.[key]!==true;
