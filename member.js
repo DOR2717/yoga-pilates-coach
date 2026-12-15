@@ -65,6 +65,7 @@
     return e;
   }
 
+  let providers = {}, authMessage = "", request = 0;
   let sb = null, user = null, status = ready ? "loading" : "off", coupons = null, couponsFailed = false, isOpen = false;
 
   function head(title, desc) {
@@ -90,7 +91,35 @@
       const box = el("div", "btns");
       const k = el("button", "btn kakao", "카카오로 시작하기"); k.type = "button"; k.onclick = () => login("kakao");
       const g = el("button", "btn google", "Google로 시작하기"); g.type = "button"; g.onclick = () => login("google");
-      box.append(k, g); card.appendChild(box);
+      if(providers.kakao) box.append(k);
+      if(providers.google) box.append(g);
+      const form=el("form","btns"), email=el("input"), pass=el("input");
+      email.type="email"; email.placeholder="이메일"; email.autocomplete="email";
+      pass.type="password"; pass.placeholder="비밀번호"; pass.autocomplete="current-password";
+      for(const input of [email,pass]){
+        input.required=true; input.setAttribute("aria-label",input.placeholder);
+        input.style.cssText="width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:8px;background:white;color:#222;font-size:16px";
+      }
+      const enter=el("button","btn line","이메일 로그인"), join=line("이메일로 회원가입",()=>form.requestSubmit(register));
+      const register=el("button"); register.type="submit"; register.hidden=true; register.style.display="none";
+      enter.type="submit";
+      const note=el("p","note",authMessage); note.setAttribute("role","status");
+      form.append(email,pass,enter,join,register,note);
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        if(enter.disabled)return;
+        const signup=event.submitter===register;
+        enter.disabled=join.disabled=true;
+        note.textContent="확인 중…";
+        try{
+          const credentials={email:email.value.trim(),password:pass.value};
+          const {data,error}=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname+"?coupon=1"}}):await sb.auth.signInWithPassword(credentials);
+          if(error)note.textContent=error.status===429?"잠시 뒤 다시 시도해 주세요.":signup?"가입할 수 없어요. 이메일과 비밀번호(6자 이상)를 확인해 주세요.":"이메일, 비밀번호와 가입 인증 여부를 확인해 주세요.";
+          else if(!data.session)note.textContent="가입 확인 메일의 링크를 누른 뒤 로그인해 주세요. 이미 가입했다면 로그인해 주세요.";
+        }catch{note.textContent="연결을 확인하고 다시 시도해 주세요."}
+        finally{enter.disabled=join.disabled=false}
+      };
+      box.append(form); card.appendChild(box);
       card.appendChild(el("p", "note", "로그인 시 계정의 이름(닉네임)과 이메일이 회원 확인에만 사용됩니다."));
     } else {
       const m = user.user_metadata || {};
@@ -126,22 +155,36 @@
     }
   }
 
-  function open() { isOpen = true; ov.hidden = false; render(); loadCoupons(); const x = card.querySelector(".x"); if (x) x.focus(); }
+  function open() { isOpen = true; ov.hidden = false; if(couponsFailed)coupons=null; render(); loadCoupons(); const x = card.querySelector(".x"); if (x) x.focus(); }
   function close() { isOpen = false; ov.hidden = true; btn.focus(); }
   btn.onclick = open;
+  const link=document.getElementById("coupon-link");
+  if(link)link.onclick=e=>{e.preventDefault();open()};
+  const params=new URLSearchParams(location.search);
+  if(params.has("coupon")||location.hash==="#coupon"||/^#(access_token|error)=/.test(location.hash)){
+    if(location.hash.startsWith("#error")||params.has("error"))authMessage="로그인이 완료되지 않았어요. 다시 시도해 주세요.";
+    open();
+  }
+  if(ready)fetch(cfg.url+"/auth/v1/settings",{headers:{apikey:cfg.anonKey}})
+    .then(r=>r.json()).then(data=>{
+      providers=data.external||{};
+      if(isOpen&&!user&&status==="ready"&&!card.querySelector("input")?.value&&!card.querySelector("input[type=password]")?.value)render();
+    }).catch(()=>{});
   ov.addEventListener("click", e => { if (e.target === ov) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) close(); });
 
   async function login(provider) {
     if (!sb) return;
-    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname+"?coupon=1" } });
     if (error) { status = "error"; render(); }
   }
   async function logout() { if (sb) await sb.auth.signOut(); }
 
   async function loadCoupons() {
     if (!sb || !user || coupons !== null) return;
+    const ticket=++request;
     const { data, error } = await sb.from("coupons").select("title,description,code,valid_until").order("created_at", { ascending: false });
+    if(ticket!==request||!user)return;
     couponsFailed = !!error; coupons = error ? [] : (data || []);
     if (isOpen) render();
   }
@@ -154,13 +197,12 @@
     s.onload = () => {
       try {
         sb = window.supabase.createClient(cfg.url, cfg.anonKey);
-        sb.auth.getSession().then(({ data }) => {
-          user = data.session ? data.session.user : null; status = "ready";
-          if (isOpen) { render(); loadCoupons(); }
-        });
         sb.auth.onAuthStateChange((_ev, session) => {
-          user = session ? session.user : null; coupons = null; couponsFailed = false; status = "ready";
-          if (isOpen) { render(); loadCoupons(); }
+          const next=session?.user||null;
+          if(status==="ready"&&user?.id===next?.id)return;
+          request++; user=next; coupons=null; couponsFailed=false; status="ready";
+          if(user)authMessage="";
+          if(isOpen){render();setTimeout(loadCoupons,0)}
         });
       } catch (e) { status = "error"; if (isOpen) render(); }
     };
