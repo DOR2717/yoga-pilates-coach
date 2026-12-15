@@ -22,7 +22,7 @@
   .ypc-card .no{font-size:11px;letter-spacing:4px;color:#6b6b6b}
   .ypc-card h2{font-weight:400;font-size:22px;line-height:1.4;margin:4px 0 8px;font-family:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif}
   .ypc-card p{color:#555;font-size:14px}
-  .ypc-card form.btns[hidden]{display:none}
+  .ypc-card [hidden],.ypc-card form.btns[hidden]{display:none}
   .ypc-card .btn:disabled{cursor:default}
   .ypc-card .btns{display:grid;gap:10px;margin-top:20px}
   .ypc-card .btn{font:inherit;font-size:14px;border-radius:30px;padding:12px 16px;cursor:pointer;border:1px solid #111;background:#111;color:#fff}
@@ -93,40 +93,65 @@
       const k = el("button", "btn kakao", "카카오로 시작하기"); k.type = "button"; k.onclick = () => login("kakao");
       box.append(k);
       updateSocial(box);
-      const toggle=line("이메일로 로그인 · 회원가입",()=>{
-        form.hidden=!form.hidden;
-        toggle.setAttribute("aria-expanded",String(!form.hidden));
-        if(!form.hidden) email.focus();
-      });
-      toggle.setAttribute("aria-expanded",String(!!authMessage));
-      box.append(toggle);
+      let signup=false;
+      const toggle=line("이메일 로그인",()=>choose(false));
+      const join=line("이메일 회원가입 · 블로그 주소 입력",()=>choose(true));
+      box.append(toggle,join);
+      function choose(mode){
+        const hide=signup===mode&&!form.hidden;
+        signup=mode;
+        form.hidden=hide;
+        toggle.setAttribute("aria-expanded",String(!hide&&!signup));
+        join.setAttribute("aria-expanded",String(!hide&&signup));
+        blog.hidden=blog.disabled=!signup;
+        blog.required=signup;
+        hint.hidden=!signup;
+        pass.autocomplete=signup?"new-password":"current-password";
+        enter.textContent=signup?"이메일로 회원가입":"로그인";
+        note.textContent="";
+        if(!hide) email.focus();
+      }
       const form=el("form","btns"), email=el("input"), pass=el("input");
       form.hidden=!authMessage;
       form.style.marginTop="4px";
       email.type="email"; email.placeholder="이메일"; email.autocomplete="email";
       pass.type="password"; pass.placeholder="비밀번호"; pass.autocomplete="current-password";
-      for(const input of [email,pass]){
+      const blog=el("input"), hint=el("small","","가입 시 공개 블로그 주소가 회원 정보에 저장됩니다.");
+      blog.placeholder="블로그 주소 (예: blog.naver.com/myblog)";
+      blog.inputMode="url";blog.autocomplete="url";blog.maxLength=500;
+      blog.autocapitalize="none";blog.spellcheck=false;
+      for(const input of [email,pass,blog]){
         input.required=true; input.setAttribute("aria-label",input.placeholder);
         input.style.cssText="width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:8px;background:white;color:#222;font-size:16px";
       }
-      const enter=el("button","btn line","이메일 로그인"), join=line("이메일로 회원가입",()=>form.requestSubmit(register));
-      const register=el("button"); register.type="submit"; register.hidden=true; register.style.display="none";
+      blog.hidden=blog.disabled=hint.hidden=true;blog.required=false;
+      toggle.setAttribute("aria-expanded",String(!form.hidden));
+      join.setAttribute("aria-expanded","false");
+      const enter=el("button","btn","로그인");
       enter.type="submit";
       const note=el("p","note",authMessage); note.setAttribute("role","status");
-      form.append(email,pass,enter,join,register,note);
+      form.append(email,pass,blog,hint,enter,note);
       form.onsubmit=async event=>{
         event.preventDefault();
         if(enter.disabled)return;
-        const signup=event.submitter===register;
-        enter.disabled=join.disabled=true;
+        let blogUrl;
+        if(signup){
+          try{
+            const raw=blog.value.trim();
+            const url=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw);
+            if(!/^https?:$/.test(url.protocol)||!url.hostname.includes(".")||url.username||url.password||/\s/.test(raw)||url.href.length>500)throw Error();
+            blogUrl=url.href;
+          }catch{note.textContent="블로그 주소를 확인해 주세요. 예: https://blog.naver.com/myblog";blog.focus();return}
+        }
+        enter.disabled=toggle.disabled=join.disabled=true;
         note.textContent="확인 중…";
         try{
           const credentials={email:email.value.trim(),password:pass.value};
-          const {data,error}=signup?await sb.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname+"?coupon=1"}}):await sb.auth.signInWithPassword(credentials);
+          const {data,error}=signup?await sb.auth.signUp({...credentials,options:{data:{blog_url:blogUrl},emailRedirectTo:location.origin+location.pathname+"?coupon=1"}}):await sb.auth.signInWithPassword(credentials);
           if(error)note.textContent=error.status===429?"잠시 뒤 다시 시도해 주세요.":signup?"가입할 수 없어요. 이메일과 비밀번호(6자 이상)를 확인해 주세요.":"이메일, 비밀번호와 가입 인증 여부를 확인해 주세요.";
           else if(!data.session)note.textContent="가입 확인 메일의 링크를 누른 뒤 로그인해 주세요. 이미 가입했다면 로그인해 주세요.";
         }catch{note.textContent="연결을 확인하고 다시 시도해 주세요."}
-        finally{enter.disabled=join.disabled=false}
+        finally{enter.disabled=toggle.disabled=join.disabled=false}
       };
       box.append(form); card.appendChild(box);
       card.appendChild(el("p", "note", "현재 쿠폰은 테스트용으로 실제 결제에 사용할 수 없어요."));
