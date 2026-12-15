@@ -22,6 +22,8 @@
   .ypc-card .no{font-size:11px;letter-spacing:4px;color:#6b6b6b}
   .ypc-card h2{font-weight:400;font-size:22px;line-height:1.4;margin:4px 0 8px;font-family:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif}
   .ypc-card p{color:#555;font-size:14px}
+  .ypc-card form.btns[hidden]{display:none}
+  .ypc-card .btn:disabled{cursor:default}
   .ypc-card .btns{display:grid;gap:10px;margin-top:20px}
   .ypc-card .btn{font:inherit;font-size:14px;border-radius:30px;padding:12px 16px;cursor:pointer;border:1px solid #111;background:#111;color:#fff}
   .ypc-card .btn.kakao{background:#fee500;border-color:#fee500;color:#191919}
@@ -65,7 +67,7 @@
     return e;
   }
 
-  let providers = {}, authMessage = "", request = 0;
+  let providers = null, authMessage = "", request = 0;
   let sb = null, user = null, status = ready ? "loading" : "off", coupons = null, couponsFailed = false, isOpen = false;
 
   function head(title, desc) {
@@ -91,9 +93,18 @@
       const box = el("div", "btns");
       const k = el("button", "btn kakao", "카카오로 시작하기"); k.type = "button"; k.onclick = () => login("kakao");
       const g = el("button", "btn google", "Google로 시작하기"); g.type = "button"; g.onclick = () => login("google");
-      if(providers.kakao) box.append(k);
-      if(providers.google) box.append(g);
+      box.append(k,g);
+      updateSocial(box);
+      const toggle=line("이메일로 로그인 · 회원가입",()=>{
+        form.hidden=!form.hidden;
+        toggle.setAttribute("aria-expanded",String(!form.hidden));
+        if(!form.hidden) email.focus();
+      });
+      toggle.setAttribute("aria-expanded",String(!!authMessage));
+      box.append(toggle);
       const form=el("form","btns"), email=el("input"), pass=el("input");
+      form.hidden=!authMessage;
+      form.style.marginTop="4px";
       email.type="email"; email.placeholder="이메일"; email.autocomplete="email";
       pass.type="password"; pass.placeholder="비밀번호"; pass.autocomplete="current-password";
       for(const input of [email,pass]){
@@ -120,7 +131,7 @@
         finally{enter.disabled=join.disabled=false}
       };
       box.append(form); card.appendChild(box);
-      card.appendChild(el("p", "note", "로그인 시 계정의 이름(닉네임)과 이메일이 회원 확인에만 사용됩니다."));
+      card.appendChild(el("p", "note", "현재 쿠폰은 테스트용으로 실제 결제에 사용할 수 없어요."));
     } else {
       const m = user.user_metadata || {};
       const name = m.name || m.full_name || m.nickname || m.preferred_username || (user.email ? user.email.split("@")[0] : "회원");
@@ -168,13 +179,21 @@
   if(ready)fetch(cfg.url+"/auth/v1/settings",{headers:{apikey:cfg.anonKey}})
     .then(r=>r.json()).then(data=>{
       providers=data.external||{};
-      if(isOpen&&!user&&status==="ready"&&!card.querySelector("input")?.value&&!card.querySelector("input[type=password]")?.value)render();
-    }).catch(()=>{});
+      updateSocial(card);
+    }).catch(()=>{providers=false;updateSocial(card)});
+  function updateSocial(root){
+    for(const [key,label] of [["kakao","카카오"],["google","Google"]]){
+      const button=root.querySelector("."+key);
+      if(!button)continue;
+      button.disabled=providers?.[key]!==true;
+      button.textContent=label+"로 시작하기"+(!button.disabled?"":providers===null?" · 확인 중":providers===false?" · 연결 확인 실패":" · 준비 중");
+    }
+  }
   ov.addEventListener("click", e => { if (e.target === ov) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) close(); });
 
   async function login(provider) {
-    if (!sb) return;
+    if (!sb || !providers?.[provider]) return;
     const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname+"?coupon=1" } });
     if (error) { status = "error"; render(); }
   }
