@@ -24,6 +24,8 @@
   .ypc-card p{color:#555;font-size:14px}
   .ypc-card [hidden],.ypc-card form.btns[hidden]{display:none}
   .ypc-card .btn:disabled{cursor:default}
+  .ypc-card .blog-preview:not(:empty):not([hidden]){display:grid}
+  .ypc-card .blog-preview:empty{display:none}
   .ypc-card .btns{display:grid;gap:10px;margin-top:20px}
   .ypc-card .btn{font:inherit;font-size:14px;border-radius:30px;padding:12px 16px;cursor:pointer;border:1px solid #111;background:#111;color:#fff}
   .ypc-card .btn.kakao{background:#fee500;border-color:#fee500;color:#191919}
@@ -74,6 +76,16 @@
     card.append(x, el("div", "no", "MEMBER"), el("h2", "", title));
     if (desc) card.appendChild(el("p", "", desc));
   }
+  function blogLink(value,label){
+    if(typeof value!=="string"||!value.trim())return null;
+    try{
+      const url=new URL(value);
+      if(!/^https?:$/.test(url.protocol)||!url.hostname.includes(".")||url.username||url.password||url.href.length>500)return null;
+      const a=el("a","btn line",label);
+      a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.style.textAlign="center";
+      return a;
+    }catch{return null}
+  }
   function line(text, fn) {
     const b = el("button", "btn line", text); b.type = "button"; b.onclick = fn; return b;
   }
@@ -105,7 +117,7 @@
         join.setAttribute("aria-expanded",String(!hide&&signup));
         blog.hidden=blog.disabled=!signup;
         blog.required=signup;
-        hint.hidden=!signup;
+        hint.hidden=preview.hidden=!signup;
         pass.autocomplete=signup?"new-password":"current-password";
         enter.textContent=signup?"이메일로 회원가입":"로그인";
         note.textContent="";
@@ -130,7 +142,15 @@
       const enter=el("button","btn","로그인");
       enter.type="submit";
       const note=el("p","note",authMessage); note.setAttribute("role","status");
-      form.append(email,pass,blog,hint,enter,note);
+      const preview=el("div");
+      preview.className="blog-preview";
+      blog.oninput=()=>{
+        const value=blog.value.trim();
+        const link=blogLink(/^https?:\/\//i.test(value)?value:"https://"+value,"입력한 블로그 열기");
+        preview.replaceChildren();
+        if(link)preview.appendChild(link);
+      };
+      form.append(email,pass,blog,preview,hint,enter,note);
       form.onsubmit=async event=>{
         event.preventDefault();
         if(enter.disabled)return;
@@ -184,6 +204,8 @@
         });
       }
       const box = el("div", "btns");
+      const mine=blogLink(m.blog_url,"내 블로그 열기");
+      if(mine)box.appendChild(mine);
       box.appendChild(line("로그아웃", logout));
       card.appendChild(box);
     }
