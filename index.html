@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 <path d="M-50 590 C 240 470, 460 710, 740 590 S 1190 490, 1500 610"/></g></svg>
 <small>YOGA · PILATES · GYROTONIC · 아동발달</small>
 <h1 class="serif">호흡하고,<br>균형 있게 움직이는 시간</h1>
-<a class="cta" href="#contact">문의하기</a>
+<a class="cta" href="#contact">특강 · 수업 문의</a> <a class="cta" href="#coupon" id="coupon-link">할인쿠폰 받기</a>
 <button class="snd" id="snd" type="button" aria-label="띵샤 소리 듣기">♪ 띵샤 소리</button></div>
 
 <div class="go" role="navigation" aria-label="바로가기"><div>
@@ -200,22 +200,38 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 
 <div class="dark"><section id="contact" class="rv"><div class="no">06 — CONTACT</div><h2 class="serif">수업 · 특강 문의</h2><p class="sub">내용을 남겨 주시면 확인 후 연락드립니다.</p>
 <form id="f">
-<input id="n" placeholder="이름 / 기관명" required>
-<input id="t" placeholder="연락처 (전화 또는 이메일)" required>
-<select id="k"><option>요가 수업</option><option>필라테스 수업</option><option>자이로토닉 수업</option><option>아동발달</option><option>초등 방과후</option><option>유치원 견학·체험</option><option>중학교 특강</option><option>대학 특강</option><option>기타</option></select>
-<textarea id="m" placeholder="희망 일정, 인원, 문의 내용" required></textarea>
+<input id="n" maxlength="100" placeholder="이름 / 기관명" required>
+<input id="t" maxlength="254" placeholder="연락처 (전화 또는 이메일)" required>
+<select id="k"><option>요가 수업</option><option>필라테스 수업</option><option>자이로토닉 수업</option><option>아동발달</option><option>초등 방과후</option><option>유치원 견학·체험</option><option>중학교 특강</option><option>대학 특강</option><option>기관·단체 특강</option><option>기타</option></select>
+<textarea id="m" maxlength="2000" placeholder="희망 일정, 인원, 문의 내용" required></textarea>
 <button>문의 보내기</button></form>
-<p class="info">문의하기를 누르면 이메일 앱이 열립니다. · <span id="em">your@email.com</span></p></section></div>
+<p class="info" role="status" id="receipt">로그인 없이 접수할 수 있어요. 이름과 연락처는 문의 답변에 사용됩니다.</p></section></div>
 
 <footer>© MOVEMENT STUDIO</footer>
 <script>
-// ▼ 본인 이메일로 바꾸세요
-const EMAIL="your@email.com";
-document.getElementById("em").textContent=EMAIL;
-document.getElementById("f").onsubmit=e=>{e.preventDefault();
- const g=id=>document.getElementById(id).value;
- const body=`이름/기관: ${g("n")}\n연락처: ${g("t")}\n분야: ${g("k")}\n\n${g("m")}`;
- location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("[문의] "+g("k"))}&body=${encodeURIComponent(body)}`};
+const form=document.getElementById("f"), receipt=document.getElementById("receipt");
+let pending, busy=false;
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(busy) return;
+ const get=id=>document.getElementById(id).value.trim();
+ const data={name:get("n"),contact:get("t"),category:get("k"),message:get("m")};
+ if(Object.values(data).some(v=>!v)){receipt.textContent="모든 항목을 입력해 주세요.";return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact)&&!/^\+?\d{8,15}$/.test(data.contact.replace(/[\s()-]/g,""))){receipt.textContent="전화번호 또는 이메일 주소를 확인해 주세요.";return}
+ busy=true;
+ for(const field of form.elements)field.disabled=true;
+ receipt.textContent="접수 중입니다…";
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const cfg=window.YPC_MEMBER, key=JSON.stringify(data);
+  if(!pending||pending.key!==key)pending={key,id:crypto.randomUUID()};
+  const res=await fetch(cfg.url+"/rest/v1/studio_inquiries",{method:"POST",headers:{apikey:cfg.anonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({...data,id:pending.id}),signal:controller.signal});
+  if(res.status!==201 && !(res.status===409 && (await res.json()).code==="23505"))throw Error();
+  receipt.textContent="문의가 접수됐어요. 확인 후 연락드릴게요.";
+  pending=null;form.reset();
+ }catch{receipt.textContent="접수를 확인하지 못했어요. 연결을 확인하고 다시 보내 주세요."}
+ finally{clearTimeout(timer);busy=false;for(const field of form.elements)field.disabled=false}
+};
 const h=document.getElementById("h"),sc=()=>h.classList.toggle("on",scrollY>40);addEventListener("scroll",sc);sc();
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
 document.querySelectorAll(".rv").forEach(x=>io.observe(x));
