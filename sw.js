@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커
 // 페이지를 고친 뒤 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = "ypc-v12";
+const CACHE = "ypc-v13";
 const FILES = [
   "./",
   "./index.html",
@@ -38,6 +38,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === "navigate" && new URL(req.url).search) return;
   if (req.mode === "navigate") {
     // 페이지: 최신 내용을 먼저 받고, 오프라인이면 저장본을 보여 줌
     e.respondWith(
