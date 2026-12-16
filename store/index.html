@@ -42,6 +42,7 @@
 .buy{display:block;text-align:center;border:1px solid var(--k);border-radius:40px;padding:10px;font-size:12px;letter-spacing:2px;transition:.3s}
 a.buy:hover{background:var(--k);color:#fff}
 span.buy{border-color:#0000001f;color:var(--g);cursor:default}
+.vb{font:inherit;background:none;cursor:pointer;width:100%}.vb:disabled{opacity:.5;cursor:default}.emo{font-size:64px}.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;z-index:9;max-width:90vw}
 .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--l);border:1px solid var(--l);margin-top:56px}
 .howto div{background:var(--bg);padding:22px 22px}
 .howto b{display:block;font-weight:500;margin-bottom:4px}
@@ -53,9 +54,9 @@ span.buy{border-color:#0000001f;color:var(--g);cursor:default}
 <header><a class="logo" href="../">MOVEMENT STUDIO</a>
 <nav><a href="../">HOME</a><a href="../blog/">BLOG</a><a href="../network/">NETWORK</a><a href="./" class="on">STORE</a></nav></header>
 <main>
-<p class="notice">오픈 준비 중입니다. 아래 제품과 가격은 예시이며 아직 구매할 수 없습니다.</p>
+<p class="notice"><b>가상 판매 중</b>&nbsp;· 연습용 가상 스토어입니다. 실제 결제·배송은 이루어지지 않고, 주문은 DB에 가상 기록으로만 저장됩니다.</p>
 <div class="no">STORE</div><h1 class="serif">수업에서 쓰는 도구</h1>
-<p class="lead">수업에서 직접 쓰고 권하는 매트, 소도구, 의류입니다. 구매는 네이버 스마트스토어에서 안전하게 진행됩니다.</p>
+<p class="lead">수업에서 직접 쓰고 권하는 매트, 소도구, 의류입니다. 현재는 가상 판매로 운영되며, 상품 정보는 DB에서 불러옵니다.</p>
 
 <div class="chips" id="chips" role="group" aria-label="분류">
 <button class="chip" data-cat="all" aria-pressed="true">전체</button><button class="chip" data-cat="매트" aria-pressed="false">매트</button><button class="chip" data-cat="소도구" aria-pressed="false">소도구</button><button class="chip" data-cat="의류" aria-pressed="false">의류</button>
@@ -87,8 +88,8 @@ span.buy{border-color:#0000001f;color:var(--g);cursor:default}
 
 <div class="howto">
 <div><b>1. 고르기</b><p>여기서 제품을 살펴보세요.</p></div>
-<div><b>2. 구매하기</b><p>버튼을 누르면 네이버 스마트스토어로 이동해 결제합니다.</p></div>
-<div><b>3. 받기 · 문의</b><p>배송과 교환·환불은 스마트스토어에서 안내됩니다.</p></div>
+<div><b>2. 가상 구매</b><p>버튼을 누르면 가상 주문이 DB에 기록됩니다. 결제는 없습니다.</p></div>
+<div><b>3. 확인 · 문의</b><p>실제 판매 전 연습용이며, 궁금한 점은 문의하기로 남겨 주세요.</p></div>
 </div>
 
 <div class="ask"><p>어떤 도구가 맞을지 고민되시면 편하게 물어보세요.</p><a class="cta" href="../#contact">문의하기</a></div>
@@ -108,6 +109,30 @@ const chips=document.getElementById("chips");
 chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
  chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
  document.querySelectorAll("#shop .item").forEach(li=>li.hidden=!(c.dataset.cat==="all"||li.dataset.cat===c.dataset.cat))});
+</script>
+<script src="../member-config.js"></script>
+<script>
+// DB(Supabase)에서 상품을 불러와 목록을 다시 그린다. 실패하면 위의 예시 목록을 그대로 둔다.
+(async()=>{
+ const C=window.YPC_MEMBER;if(!C||!C.url)return;
+ const H={apikey:C.anonKey,Authorization:"Bearer "+C.anonKey};
+ const won=n=>n.toLocaleString("ko-KR")+"원";
+ const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3500)};
+ try{
+  const r=await fetch(C.url+"/rest/v1/ypc_products?select=*&order=sort",{headers:H});if(!r.ok)return;
+  const P=await r.json();if(!P.length)return;
+  const shop=document.getElementById("shop");shop.textContent="";
+  const cats=[...new Set(P.map(p=>p.category))];
+  chips.innerHTML='<button class="chip" data-cat="all" aria-pressed="true">전체</button>'+cats.map(c=>'<button class="chip" data-cat="'+c+'" aria-pressed="false">'+c+'</button>').join("");
+  P.forEach(p=>{
+   const li=document.createElement("li");li.className="item";li.dataset.cat=p.category;li.style.setProperty("--c",p.color||"#fbf8f3");
+   li.innerHTML='<div class="pic"><em>가상</em><span class="emo"></span></div><div class="txt"><i></i><h3></h3><p></p><div class="price"><span></span><small>가상 판매</small></div></div>';
+   li.querySelector(".emo").textContent=p.emoji||"🧘";li.querySelector("i").textContent=p.category;li.querySelector("h3").textContent=p.name;li.querySelector("p").textContent=p.descr||"";li.querySelector(".price span").textContent=won(p.price);
+   const b=document.createElement("button");b.type="button";b.className="buy vb";b.textContent=p.stock>0?"가상 구매하기":"품절";b.disabled=p.stock<=0;
+   b.onclick=async()=>{b.disabled=true;try{const o=await fetch(C.url+"/rest/v1/ypc_orders",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({product_id:p.id,qty:1})});if(!o.ok)throw 0;toast("가상 주문이 기록됐어요: "+p.name+" (실제 결제 없음)")}catch{toast("주문 기록에 실패했어요. 잠시 뒤 다시 시도해 주세요.")}b.disabled=false};
+   li.querySelector(".txt").append(b);shop.append(li)});
+ }catch{}
+})();
 </script>
 <script src="../app.js" data-root="../" defer></script>
 </body></html>
