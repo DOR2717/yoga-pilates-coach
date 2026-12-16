@@ -106,7 +106,7 @@ function draw(){
  svg.textContent="";nodes=[];lines=[];
  const W=svg.parentNode.clientWidth||800,small=W<600,H=small?Math.round(W*1.1):560,cx=W/2,cy=H/2;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
- const R2=Math.min(W,H)/2-(small?62:78),R1=R2*.52,gl=el("g",{},svg),gn=el("g",{},svg);
+ const R2=Math.min(W,H)/2-(small?84:78),R1=R2*.52,gl=el("g",{},svg),gn=el("g",{},svg);
  const pos={},n=ordered.length;
  ordered.forEach((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;pos[o.id]={x:cx+R2*Math.cos(a),y:cy+R2*Math.sin(a),a}});
  acts.forEach(a=>{const xs=a.orgs.map(o=>pos[o.id].a),m=xs.reduce((s,v)=>s+v,0)/xs.length;pos[a.id]={x:cx+R1*Math.cos(m),y:cy+R1*Math.sin(m),a:m}});
@@ -119,7 +119,12 @@ function draw(){
   const cos=Math.cos(p.a),sin=Math.sin(p.a),off=r+8,
    anchor=Math.abs(cos)<.3?"middle":cos>0?"start":"end",
    lx=p.x+cos*off,ly=p.y+sin*off+(Math.abs(cos)<.3?(sin>0?12:-(d.sub?20:6)):4);
-  label(g,lx,ly,anchor,d.name,d.sub);
+  if(cls==="act"&&Math.abs(cos)>=.3){
+   // 옆으로 뻗은 활동 이름은 노드 위에 가운데 정렬로 두고, 길면 두 줄로 나눠 기관 이름과 겹치지 않게 한다
+   const w=d.name.split(" "),mid=Math.ceil(w.length/2),two=d.name.length>7&&w.length>1,
+    l1=two?w.slice(0,mid).join(" "):d.name,l2=two?w.slice(mid).join(" "):d.sub;
+   label(g,p.x,p.y-(l2?28:14),"middle",l1,l2)}
+  else label(g,lx,ly,anchor,d.name,d.sub);
   g.addEventListener("click",()=>pick(d));
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(d)}});
   nodes.push({g,d});};
