@@ -93,7 +93,7 @@ FOOT = """<footer>© MOVEMENT STUDIO</footer>
 </body></html>
 """
 
-AUTHOR = """<div class="author"><b>MOVEMENT STUDIO 대표 강사</b><span>수성대학교 치료재활학과 학사 · 보건복지부 인증 자격(증빙 비공개)</span><small>가상 블로그입니다. 글은 연습용 일반 정보이며 의학적 조언이 아닙니다.</small><div><a href="{up}">홈</a> · <a href="{up}store/">스토어</a> · <a href="{up}network/">네트워크</a> · <a href="{up}#contact">문의하기</a></div></div>"""
+AUTHOR = """<div class="author"><b>MOVEMENT STUDIO 대표 강사</b><span>수성대학교 치료재활학과 학사 · 운동발달재활사(보건복지부 국가자격 인증, 증빙 비공개)</span><small>가상 블로그입니다. 글은 연습용 일반 정보이며 의학적 조언이 아닙니다.</small><div><a href="{up}">홈</a> · <a href="{up}store/">스토어</a> · <a href="{up}network/">네트워크</a> · <a href="{up}#contact">문의하기</a></div></div>"""
 REL = {"매트": "매트", "소도구": "소도구", "의류": "의류"}
 
 def card(p, prefix):
