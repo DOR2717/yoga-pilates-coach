@@ -54,3 +54,5 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
  .body{font-size:15.5px}
  .end{flex-direction:column}
 }
+.author{background:#fff;border:1px solid #0000001a;border-radius:6px;padding:16px 20px;margin:24px 0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.author span{color:#444}.author small{color:#888;font-size:12px}.author a{text-decoration:underline}
