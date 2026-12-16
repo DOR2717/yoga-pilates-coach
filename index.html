@@ -88,6 +88,12 @@ h2{font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:4px 0 0}
 .more h4{font-size:12px;letter-spacing:2px;color:var(--g);font-weight:600;margin-bottom:2px}
 .more p{font-size:14px;color:#333;line-height:1.7}
 .band{height:130px;line-height:0}.band svg{width:100%;height:100%}
+.aibox{border:1px solid #666;border-radius:8px;padding:18px 20px;margin:0 0 28px;display:flex;flex-direction:column;gap:10px}
+.aibox p,.aibox small{color:#aaa;font-size:13px}.aiq{display:flex;flex-wrap:wrap;gap:8px}
+.aiq button{font:inherit;font-size:13px;background:none;color:#fff;border:1px solid #777;border-radius:30px;padding:6px 14px;cursor:pointer}
+#ailog{display:flex;flex-direction:column;gap:8px}#ailog div{padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.6;max-width:92%}
+#ailog .me{align-self:flex-end;background:#fff;color:#111}#ailog .ai{background:#2a2a2a}
+.airow{display:flex;gap:8px}.airow input{flex:1;min-width:0}.airow button{font:inherit;background:#fff;color:#111;border:0;border-radius:6px;padding:0 18px;cursor:pointer}
 .dark{background:var(--k);color:#fff;max-width:none}
 .dark>div{max-width:1040px;margin:auto}
 .dark .sub,.dark .no{color:#999}
@@ -202,6 +208,11 @@ footer{border-top:1px solid var(--l);text-align:center;padding:22px 5%;font-size
 <a class="all" href="blog/">전체 글 보기 →</a><p class="hint" style="margin-top:14px">가상 블로그입니다. 글은 연습용 일반 정보입니다.</p></section></div>
 
 <div class="dark"><section id="contact" class="rv"><div class="no">06 — CONTACT</div><h2 class="serif">수업 · 특강 문의</h2><p class="sub">내용을 남겨 주시면 확인 후 연락드립니다.</p>
+<div class="aibox" id="aibox"><b>AI 상담 (가상)</b><p>수업·스토어·블로그 내용을 보고 AI가 바로 답해요. 자주 묻는 질문을 눌러 보세요.</p>
+<div class="aiq" id="aiq"><button type="button">처음인데 따라갈 수 있을까요?</button><button type="button">체험 수업이 있나요?</button><button type="button">매트 재고 있어요?</button><button type="button">스토어 결제 되나요?</button></div>
+<div id="ailog" role="log" aria-live="polite"></div>
+<div class="airow"><input id="aiin" maxlength="200" placeholder="궁금한 점을 적어 주세요"><button type="button" id="aisend">질문하기</button></div>
+<small>가상 데이터 기반이며 건강 상담·진단은 하지 않아요. 담당자 확인이 필요한 건 아래 문의 보내기를 이용해 주세요.</small></div>
 <form id="f">
 <input id="n" maxlength="100" placeholder="이름 / 기관명" required>
 <input id="t" maxlength="254" placeholder="연락처 (전화 또는 이메일)" required>
@@ -256,6 +267,15 @@ function ting(){
   o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)}));
 }
 document.getElementById("snd").onclick=ting;
+</script>
+<script src="member-config.js"></script>
+<script>
+(()=>{const C=window.YPC_MEMBER;if(!C||!C.url)return;const log=document.getElementById("ailog"),inp=document.getElementById("aiin"),btn=document.getElementById("aisend");
+const add=(t,c)=>{const d=document.createElement("div");d.className=c;d.textContent=t;log.append(d);d.scrollIntoView({block:"nearest"});return d};
+async function ask(q){q=q.trim();if(!q)return;add(q,"me");inp.value="";btn.disabled=true;const w=add("확인하고 있어요…","ai");
+ try{const c=new AbortController();setTimeout(()=>c.abort(),25000);const r=await fetch(C.url+"/functions/v1/ypc-consult",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",apikey:C.anonKey,Authorization:"Bearer "+C.anonKey},body:JSON.stringify({q})});if(!r.ok)throw 0;const j=await r.json();w.textContent=j.reply||"다시 질문해 주세요."}catch{w.textContent="지금 상담 연결이 불안정해요. 잠시 뒤에 다시 시도하거나 아래 문의 보내기를 이용해 주세요."}btn.disabled=false}
+btn.onclick=()=>ask(inp.value);inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ask(inp.value)}};
+document.querySelectorAll("#aiq button").forEach(b=>b.onclick=()=>ask(b.textContent))})();
 </script>
 <script src="app.js" data-root="./" defer></script>
 </body></html>

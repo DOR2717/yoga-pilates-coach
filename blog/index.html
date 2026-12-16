@@ -30,6 +30,15 @@
 <a class="post" href="posts/kids-movement.html" style="--c:#fbf6f4"><i>2026.12.05 · 아동발달</i><h3 class="serif">아이와 함께하는 집 안 움직임 놀이</h3><p>아이에게 운동은 놀이입니다. 거실에서 5분이면 할 수 있는 균형·유연·협응 놀이 세 가지를 소개합니다.</p><span class="go">읽기</span></a>
 <a class="post" href="posts/class-wear.html" style="--c:#f5f8fa"><i>2026.12.03 · 필라테스</i><h3 class="serif">수업복, 이렇게 고르면 편합니다</h3><p>몸의 정렬이 보이고 움직임을 방해하지 않는 옷이 좋은 수업복입니다. 고를 때 확인할 점을 정리했습니다.</p><span class="go">읽기</span></a>
 <a class="post" href="posts/gyrotonic-first.html" style="--c:#f7f6fa"><i>2026.12.01 · 자이로토닉</i><h3 class="serif">자이로토닉, 처음이라면 알아 두면 좋은 것</h3><p>원과 나선을 그리는 움직임, 전용 기구, 호흡의 리듬. 처음 자이로토닉 수업에 오기 전에 궁금한 점을 모았습니다.</p><span class="go">읽기</span></a></div></main>
+<script src="../member-config.js"></script>
+<script>
+// DB(Supabase)에 새로 올라온 글(파일이 없는 글)을 목록 맨 위에 추가한다.
+(async()=>{const C=window.YPC_MEMBER;if(!C||!C.url)return;try{
+ const r=await fetch(C.url+"/rest/v1/ypc_posts?select=slug,title,summary,category,date&static=eq.false&active=eq.true&order=date.desc",{headers:{apikey:C.anonKey,Authorization:"Bearer "+C.anonKey}});if(!r.ok)return;
+ const L=await r.json(),box=document.querySelector(".posts"),col={"요가":"#fbf8f3","필라테스":"#f5f8fa","자이로토닉":"#f7f6fa","아동발달":"#fbf6f4"};
+ L.reverse().forEach(p=>{const a=document.createElement("a");a.className="post";a.href="post.html?slug="+encodeURIComponent(p.slug);a.style.setProperty("--c",col[p.category]||"#fbfaf7");
+  a.innerHTML="<i></i><h3 class='serif'></h3><p></p><span class='go'>읽기</span>";a.querySelector("i").textContent=p.date+" · "+p.category;a.querySelector("h3").textContent=p.title;a.querySelector("p").textContent=p.summary||"";box.prepend(a)})}catch{}})();
+</script>
 <footer>© MOVEMENT STUDIO</footer>
 <script src="../app.js" data-root="../" defer></script>
 </body></html>

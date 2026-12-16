@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 파일을 저장해 두는 서비스 워커
 // 페이지를 고친 뒤 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const CACHE = "ypc-v24";
+const CACHE = "ypc-v25";
 const FILES = [
   "./",
   "./index.html",
@@ -18,6 +18,7 @@ const FILES = [
   "./store/",
   "./blog/",
   "./blog/blog.css",
+  "./blog/post.html",
   "./blog/posts/desk-stretch.html",
   "./blog/posts/yoga-vs-pilates.html",
   "./blog/posts/gyrotonic-first.html",

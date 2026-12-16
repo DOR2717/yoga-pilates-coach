@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블로그 | MOVEMENT STUDIO</title>
+<meta name="description" content="요가 매트와 필라테스 매트는 두께가 다른 이유가 있습니다. 내 수업과 몸에 맞는 두께를 고르는 기준입니다.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOVEMENT STUDIO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="매트 두께, 어떻게 고를까요? | MOVEMENT STUDIO 블로그">
+<meta property="og:description" content="요가 매트와 필라테스 매트는 두께가 다른 이유가 있습니다. 내 수업과 몸에 맞는 두께를 고르는 기준입니다.">
+<meta property="og:url" content="https://dor2717.github.io/yoga-pilates-coach/blog/posts/post.html">
+<meta property="og:image" content="https://dor2717.github.io/yoga-pilates-coach/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../blog/blog.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MOVEMENT">
+</head><body>
+<header><a class="logo" href="../">MOVEMENT STUDIO</a>
+<nav><a href="../">HOME</a><a href="../blog/" class="on">BLOG</a><a href="../network/">NETWORK</a><a href="../store/">STORE</a></nav></header>
+<main><article><div class="meta"><span class="tag" id="pc">BLOG</span><span id="pd"></span></div><h1 class="serif" id="pt">불러오는 중…</h1><div class="body" id="pb"></div>
+<div class="author"><b>MOVEMENT STUDIO 대표 강사</b><span>수성대학교 치료재활학과 학사 · 보건복지부 인증 자격(증빙 비공개)</span><small>가상 블로그입니다. 글은 연습용 일반 정보이며 의학적 조언이 아닙니다.</small><div><a href="../">홈</a> · <a href="../store/">스토어</a> · <a href="../#contact">문의하기</a></div></div>
+<div class="end"><a href="./">← 글 목록</a><a href="../">홈으로</a></div></article></main>
+<footer>© MOVEMENT STUDIO</footer>
+<script src="../member-config.js"></script>
+<script>
+(async()=>{const C=window.YPC_MEMBER,slug=new URLSearchParams(location.search).get("slug")||"";const t=document.getElementById("pt");
+ try{const r=await fetch(C.url+"/rest/v1/ypc_posts?select=*&slug=eq."+encodeURIComponent(slug),{headers:{apikey:C.anonKey,Authorization:"Bearer "+C.anonKey}});const p=(await r.json())[0];if(!p)throw 0;
+  document.title=p.title+" | MOVEMENT STUDIO";t.textContent=p.title;document.getElementById("pc").textContent=p.category||"BLOG";document.getElementById("pd").textContent=p.date||"";
+  document.getElementById("pb").innerHTML=p.body||("<p>"+(p.summary||"")+"</p>")}catch{t.textContent="글을 찾지 못했어요.";document.getElementById("pb").innerHTML='<p>목록에서 다시 선택해 주세요.</p>'}})();
+</script>
+<script src="../app.js" data-root="../" defer></script>
+</body></html>

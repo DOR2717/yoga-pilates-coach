@@ -158,7 +158,8 @@ lst += '<main><div class="no">BLOG</div><h1 class="serif">움직임 이야기</h
 lst += '<p class="lead">수업에서 나누는 이야기와 일상에서 해 볼 수 있는 운동 팁을 기록합니다.</p>'
 lst += AUTHOR.format(up="../")
 lst += '<div class="posts">' + "\n".join(card(p, "posts/") for p in POSTS) + "</div></main>\n"
-lst += FOOT.format(up=up)
+LOADER = '<script src="../member-config.js"></script>\n<script>\n// DB(Supabase)에 새로 올라온 글(파일이 없는 글)을 목록 맨 위에 추가한다.\n(async()=>{const C=window.YPC_MEMBER;if(!C||!C.url)return;try{\n const r=await fetch(C.url+"/rest/v1/ypc_posts?select=slug,title,summary,category,date&static=eq.false&active=eq.true&order=date.desc",{headers:{apikey:C.anonKey,Authorization:"Bearer "+C.anonKey}});if(!r.ok)return;\n const L=await r.json(),box=document.querySelector(".posts"),col={"요가":"#fbf8f3","필라테스":"#f5f8fa","자이로토닉":"#f7f6fa","아동발달":"#fbf6f4"};\n L.reverse().forEach(p=>{const a=document.createElement("a");a.className="post";a.href="post.html?slug="+encodeURIComponent(p.slug);a.style.setProperty("--c",col[p.category]||"#fbfaf7");\n  a.innerHTML="<i></i><h3 class=\'serif\'></h3><p></p><span class=\'go\'>읽기</span>";a.querySelector("i").textContent=p.date+" · "+p.category;a.querySelector("h3").textContent=p.title;a.querySelector("p").textContent=p.summary||"";box.prepend(a)})}catch{}})();\n</script>\n'
+lst += LOADER + FOOT.format(up=up)
 open(os.path.join(root, "blog", "index.html"), "w", encoding="utf-8").write(lst)
 
 # 글
