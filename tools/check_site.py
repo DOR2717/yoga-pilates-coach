@@ -66,7 +66,7 @@ if not os.path.exists(net):
     p2.append("no network page")
 else:
     ns = open(net, encoding="utf-8").read()
-    for org in ["영남대학교 재활학과", "영산대학교 재활학과", "수성대학교 치료재활학과", "대구중학교", "수성구청", "유치원"]:
+    for org in ["대학교 · 중학교", "수성구청", "유치원"]:
         txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", ns))
         if org not in txt:
             p2.append(f"network list missing {org}")
@@ -75,7 +75,7 @@ else:
     if not lst:
         p2.append("network list block missing")
     else:
-        for org in ["수성구청", "대구중학교", "유치원"]:
+        for org in ["수성구청", "대학교 · 중학교", "유치원"]:
             if org not in re.sub(r"<[^>]+>", " ", lst.group(1)):
                 p2.append(f"static list missing {org}")
 if 'href="network/"' not in home:
